@@ -1,0 +1,376 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\usepackage{amsmath,amssymb,graphicx,subcaption,booktabs,longtable,tabularx}
+\usepackage[table]{xcolor}
+\definecolor{IATDPurple}{HTML}{441170}
+\usepackage[most]{tcolorbox}
+\usepackage{listings,pdflscape,fancyhdr,enumitem,needspace}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=IATDPurple,urlcolor=IATDPurple,citecolor=IATDPurple,pdftitle={Machine Learning Algorithms — Project Assessment}}
+\usepackage{cleveref}
+\graphicspath{{figures/}{./}}
+\lstset{language=Python,basicstyle=\ttfamily\small,breaklines=true,frame=single,columns=fullflexible}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+% Compact bulleted and numbered lists, including nested lists.
+\setlist[itemize]{nosep,topsep=3pt}
+\setlist[enumerate]{nosep,topsep=3pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.25}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Machine Learning Algorithms}
+\fancyhead[R]{\small Álvaro Morán Gago}
+\fancyfoot[R]{\thepage}
+\setlength{\headheight}{14pt}
+\newenvironment{question}[2]{\begin{tcolorbox}[enhanced,breakable,after={\par\nopagebreak},colback=IATDPurple!4,colframe=IATDPurple,title={Question #1},fonttitle=\sffamily\bfseries]\phantomsection\label{#2}}{\end{tcolorbox}}
+\newenvironment{response}{\nopagebreak\par\textbf{Response}\par}{\par\medskip}
+% Fill in learner details below. All assessment responses remain empty.
+% Figures: \begin{figure}[htbp]\centering
+% \includegraphics[width=.8\linewidth]{filename.png}\caption{...}\label{fig:example}\end{figure}
+% References: add \bibitem{key} entries to the commented bibliography at the end;
+% cite them in responses using \cite{key}. No external .bib file is required.
+% Uses the local compilation date; compile with TZ=Australia/Sydney.
+\newcommand{\submissiondate}{\number\day\textsuperscript{\ifcase\day\or st\or nd\or rd\or th\or th\or th\or th\or th\or th\or th\or th\or th\or th\or th\or th\or th\or th\or th\or th\or th\or st\or nd\or rd\or th\or th\or th\or th\or th\or th\or th\or st\fi}\space\ifcase\month\or January\or February\or March\or April\or May\or June\or July\or August\or September\or October\or November\or December\fi\space\number\year}
+\setcounter{secnumdepth}{0}
+% Start every main section (including starred sections) on a fresh page.
+\AddToHook{cmd/section/before}{\clearpage}
+\begin{document}
+\begin{titlepage}
+{\sffamily\color{IATDPurple}\Huge Machine Learning Algorithms\par}
+\vspace{5mm}
+{\sffamily\Large Project Assessment (Learner Document)\par}
+\vspace{5mm}
+This document contains instructions for learners to complete the project assessment. You should enter your responses to questions in the spaces provided or you may be instructed to complete project tasks in another format.  This completed project document, and any other attachments (as instructed), should be uploaded to OpenLearning after all tasks are completed.
+
+\subsection*{Course details}
+Table 1 – Course details
+
+\begin{longtable}{>{\columncolor{IATDPurple!10}}p{.37\linewidth}p{.55\linewidth}}
+Microcredential title & Machine Learning Algorithms \\ \hline
+\endhead
+Signature discipline & Artificial Intelligence \\ \hline
+Mastery level & Foundation \\ \hline
+Volume of learning (hours) & 60 \\ \hline
+\end{longtable}
+\subsection*{Learner details}
+Learner to complete this table
+
+Table 2 - Learner details
+
+\begin{longtable}{>{\columncolor{IATDPurple!10}}p{.37\linewidth}p{.55\linewidth}}
+First name & Álvaro \\ \hline
+\endhead
+Last name & Morán Gago \\ \hline
+Learner ID number & 881542363 \\ \hline
+Date of submission & \submissiondate \\ \hline
+\end{longtable}
+\subsection*{Project assessment details}
+Table 3 – Project details
+
+\begin{longtable}{>{\columncolor{IATDPurple!10}}p{.37\linewidth}p{.55\linewidth}}
+Assessment 2 - Project & Project \\ \hline
+\endhead
+Estimated time to complete & 8 hours \\ \hline
+Assessment release & Start of Session 1 \\ \hline
+Assessment due & Refer to Learner Assessment Guide \\ \hline
+Submission details & Submission via OpenLearning \\ \hline
+Pass mark & Learner must pass every task \\ \hline
+Number of attempts & 2 attempts allowed \\ \hline
+\end{longtable}
+\end{titlepage}\tableofcontents\clearpage
+\section*{Project overview}
+\addcontentsline{toc}{section}{Project overview}
+Table 4 – Project overview
+
+\begin{longtable}{p{.13\linewidth}p{.79\linewidth}}
+\rowcolor{IATDPurple!10}
+Overview & Details \\ \hline
+\endhead
+Project outline & \setlength{\parskip}{6pt} For this assessment, learners will investigate a customer segmentation and purchase prediction business problem using supervised, unsupervised and semi-supervised machine learning approaches. Learners will be provided with a customer dataset containing demographic and purchasing information, which they will prepare, analyse and apply to three machine learning models using algorithms of their choice.\par Learners will document their work in the Project Assessment Learner document and supporting Jupyter Notebooks. This includes scoping the business problem, exploring and preparing data, selecting and evaluating machine learning algorithms, comparing modelling approaches, considering suitable applications of reinforcement learning and optimising model performance through hyperparameter tuning.\par This project will run for the duration of the course, with learners expected to work on and progressively complete assessment tasks each week as they apply the machine learning concepts, techniques and best practices covered throughout the course. \\ \hline
+Supporting resources & Learners will be given access to:
+\begin{itemize}
+	\item A preconfigured virtual machine containing Visual Studio Code, Python and Jupyter extensions, and an Anaconda environment
+	\item Customer dataset
+\end{itemize} \\ \hline
+Project components & This project has 2 parts:\par \textbf{Part 1 - Project Scoping and Data Exploration}\par Task 1: Project Scope - Outline the business problem and scope the project.\par Task 2: Data Exploration - Clean, prepare and visualise the input data.\par \textbf{Part 2 - Implementation and Optimisation of Machine Learning Algorithms}\par Task 1: Training, Validation and Evaluation Approach - Describe your approach to training, validating and testing your models.\par Task 2: Supervised Learning - Develop and evaluate a supervised model in a Jupyter Notebook.\par Task 3: Unsupervised Learning - Develop and evaluate an unsupervised model in a Jupyter Notebook.\par Task 4: Semi-supervised Learning - Develop and evaluate a semi-supervised model in a Jupyter Notebook.\par Task 5: Optimisation of Algorithms - Tune hyperparameters across all three models. \\ \hline
+Submission requirements & After all tasks are completed:\par 
+\begin{itemize}
+	\item Upload this project document in OpenLearning with your learner details filled in at Table 2 on page 1 ensuring all questions have been completed in the spaces provided. Use the following naming convention for your Project document:
+	\begin{itemize}
+		\item LastName\_FirstName\_CourseTitle.docx
+	\end{itemize}
+	\item Upload your 3 Jupyter Notebooks in OpenLearning using the following naming conventions:
+	\begin{enumerate}
+		\item Supervised Learning Notebook: LastName\_FirstName\_SupLearning.ipynb
+		\item Unsupervised Learning Notebook: LastName\_FirstName\_UnsupLearning.ipynb
+		\item Semi-supervised Learning Notebook: LastName\_FirstName\_SemiSupLearning.ipynb 
+	\end{enumerate}
+\end{itemize}
+\\ \hline
+\end{longtable}
+\section*{Project tasks}
+Your task is to help an organisation perform customer segmentation to better understand their customers’ needs and increase customer loyalty. You will be provided with a customer dataset detailing customer identity, age, gender, income, spending score and buy. The spending score has already been allocated to each customer based on their individual behaviours and purchases. The ‘buy’ data is represented in binary:
+
+\begin{itemize}
+	\item 1 - customer did buy the product
+	\item 0 - customer did not buy the product
+\end{itemize}
+
+As part of this project, you will develop and submit 3 separate Jupyter Notebooks:
+
+\begin{enumerate}
+	\item Supervised Learning Notebook
+	\item Unsupervised Learning Notebook
+	\item Semi-supervised Learning Notebook.
+\end{enumerate}
+
+\section{Part 1: Project Scoping and Data Exploration}
+\Needspace{9\baselineskip}
+\subsection{Task 1: Project Scope}
+\textit{(each response should be between 200-300 words)}
+
+Answer the following to scope out your project:
+
+\begin{question}{1.1}{p1t1q11}
+1.1 Identify the business problem: What business problem are you trying to solve, and why is it suited to a machine learning approach?
+\end{question}
+\begin{response}
+% Write your response here. This section flows naturally across pages.
+\end{response}
+
+\begin{question}{1.2}{p1t1q12}
+1.2 Identify data types and approach: What kind of data have you been provided, and what type(s) of machine learning does it call for?
+\end{question}
+\begin{response}
+% Write your response here. This section flows naturally across pages.
+\end{response}
+
+\begin{question}{1.3}{p1t1q13}
+1.3 Assess the improvement over current methods: How will machine learning improve on the way this problem is currently being addressed?
+\end{question}
+\begin{response}
+% Write your response here. This section flows naturally across pages.
+\end{response}
+
+\Needspace{9\baselineskip}
+\subsection{Task 2: Data Exploration}
+\textit{(each response should be between 200-300 words)}
+
+Familiarise yourself with the tools you will use - Jupyter Notebook, and Microsoft Visual Studio. Then answer the following.
+
+\begin{question}{2.1}{p1t2q21}
+2.1 Describe data cleaning:  Describe how you cleaned and prepared the data for use.
+\end{question}
+\begin{response}
+% Write your response here. This section flows naturally across pages.
+\end{response}
+
+\begin{question}{2.2}{p1t2q22}
+2.2 Identify evaluation metrics: What evaluation metrics have you used and why?
+\end{question}
+\begin{response}
+% Write your response here. This section flows naturally across pages.
+\end{response}
+
+\begin{question}{2.3}{p1t2q23}
+2.3 Provide data visualisations: Provide at least two data visualisations from your exploration and explain what each one shows.
+\end{question}
+\begin{response}
+% Write your response here. This section flows naturally across pages.
+\end{response}
+
+\section{Part 2: Implementation and Optimisation of Machine Learning Algorithms}
+\Needspace{9\baselineskip}
+\subsection{Task 1: Training, Validation and Evaluation Approach}
+\textit{(your response should be between 200-300 words)}
+
+\begin{question}{2.1}{p2t1q21}
+2.1 Describe your approach: Describe your overall approach to training, validating and testing your models, including how you split your data and how you monitored for overfitting or underfitting.
+\end{question}
+\begin{response}
+% Write your response here. This section flows naturally across pages.
+\end{response}
+
+\Needspace{9\baselineskip}
+\subsection{Task 2: Supervised Learning}
+\textit{(each response should be between 200-300 words)}
+
+Select a supervised algorithm to perform customer segmentation on the dataset provided. Train, validate and test your model, and record your process in your Supervised Learning Jupyter Notebook. Graph your results, then answer the following:
+
+\begin{question}{2.1}{p2t2q21}
+2.1 Select algorithm and techniques: Which supervised algorithm did you select, and what feature extraction techniques did you apply? Justify your choices.
+\end{question}
+\begin{response}
+% Write your response here. This section flows naturally across pages.
+\end{response}
+
+\begin{question}{2.2}{p2t2q22}
+2.2 Evaluate model performance: Evaluate the performance of this model using appropriate metrics (e.g. accuracy, precision, recall).
+\end{question}
+\begin{response}
+% Write your response here. This section flows naturally across pages.
+\end{response}
+
+\Needspace{9\baselineskip}
+\subsection{Task 3: Unsupervised Learning}
+\textit{(each response should be between 200-300 words)}
+
+Select an appropriate unsupervised algorithm for customer segmentation. Train, validate and test your model, and record your process in your Unsupervised Learning Jupyter Notebook. Graph your results, then answer the following:
+
+\begin{question}{3.1}{p2t3q31}
+3.1 Select algorithm and techniques: Which unsupervised algorithm did you select, and did you apply any dimensionality reduction techniques? Justify your choices.
+\end{question}
+\begin{response}
+% Write your response here. This section flows naturally across pages.
+\end{response}
+
+\begin{question}{3.2}{p2t3q32}
+3.2 Evaluate model performance: Evaluate the performance of this model. How does it compare to your supervised model?
+\end{question}
+\begin{response}
+% Write your response here. This section flows naturally across pages.
+\end{response}
+
+\Needspace{9\baselineskip}
+\subsection{Task 4: Semi-supervised Learning}
+\textit{(each response should be between 200-300 words)}
+
+Before applying your algorithm, remove 70\% of the labels from the 'buy' column. Select a semi-supervised algorithm, then train, validate and test your model, recording your process in your Semi-supervised Learning Jupyter Notebook. Graph your results, then answer the following:
+
+\begin{question}{4.1}{p2t4q41}
+4.1 Select algorithm and compare approaches: Which semi-supervised algorithm did you select? How does semi-supervised learning differ from the supervised and unsupervised approaches you used earlier?
+\end{question}
+\begin{response}
+% Write your response here. This section flows naturally across pages.
+\end{response}
+
+\begin{question}{4.2}{p2t4q42}
+4.2 Evaluate model performance: Evaluate the performance of this model. How does it compare to your previous two models?
+\end{question}
+\begin{response}
+% Write your response here. This section flows naturally across pages.
+\end{response}
+
+\begin{question}{4.3}{p2t4q43}
+4.3 Compare Learning Approaches: Compare reinforcement learning with the semi-supervised learning approach used. In your response:
+\begin{itemize}
+\item Describe how reinforcement learning differs from semi-supervised learning.
+\item Identify one real world application of reinforcement learning.
+\item Explain why reinforcement learning would be more suitable than semi-supervised learning for that application.
+\end{itemize}
+\end{question}
+\begin{response}
+% Write your response here. This section flows naturally across pages.
+\end{response}
+
+\Needspace{9\baselineskip}
+\subsection{Task 5: Optimisation of Algorithms}
+\textit{(there is no word limit for responses to these questions)}
+
+Return to your three algorithms. Identify and tune hyperparameters as required, then answer the following questions.
+
+\begin{question}{5.1}{p2t5q51}
+5.1 Identify tuned hyperparameters: For each of your three models, which hyperparameters did you tune?
+\end{question}
+\begin{response}
+% Write your response here. This section flows naturally across pages.
+\end{response}
+
+\begin{question}{5.2}{p2t5q52}
+5.2 Describe performance improvement: How did tuning hyperparameters improve the performance of each model?
+\end{question}
+\begin{response}
+% Write your response here. This section flows naturally across pages.
+\end{response}
+
+
+\clearpage
+\section*{References}
+\addcontentsline{toc}{section}{References}
+% Uncomment when you add your first reference:
+% \begin{thebibliography}{99}
+% \bibitem{key} Author. \emph{Title}. Year. \url{https://...}
+% \end{thebibliography}
+\appendix
+\setcounter{secnumdepth}{1}
+\section{Project checklist for learners}
+Use this checklist to confirm that you have completed all project tasks.
+
+Table 5 – Learner Checklist
+
+\begin{longtable}{p{.34\linewidth}p{.40\linewidth}p{.18\linewidth}}
+\rowcolor{IATDPurple!10}
+Project Part and Title\par (where applicable) & Task \# and title & Learner checklist: Tasks completed? \\ \hline
+\endhead
+Part 1: Project Scoping and Data Exploration & Task 1: Project Scope & $\square$ \\ \hline
+ & Task 2: Data Exploration & $\square$ \\ \hline
+Part 2: Implementation and Optimisation of Machine Learning Algorithms & Task 1: Training, Validation and Evaluation Approach & $\square$ \\ \hline
+ & Task 2: Supervised Learning & $\square$ \\ \hline
+ & Task 3: Unsupervised Learning & $\square$ \\ \hline
+ & Task 4: Semi-supervised Learning & $\square$ \\ \hline
+ & Task 5: Optimisation of Algorithms & $\square$ \\ \hline
+\end{longtable}
+\section{Quality guidelines}
+\subsection*{Project marking criteria}
+This project assessment consists of multiple tasks that you must complete. You will be graded pass or fail according to your demonstrated ability to provide a good quality response that correctly meets the learning outcomes aligned to each task.
+
+Your project should not only demonstrate technical accuracy but also meet certain minimum quality standards. The following table provides guidance on quality indicators the assessor will take into consideration when deciding if your answers are satisfactory. This is not a strict list; it is a guide. Not all quality indicators described will be applicable to every type of assessment or task.
+
+Table 6 – Quality guidelines
+
+\begin{longtable}{p{.23\linewidth}p{.69\linewidth}}
+\rowcolor{IATDPurple!10}
+Quality indicator & Guidance \\ \hline
+\endhead
+Understanding of content & If asked to provide a written answer to a question, you should:\par demonstrate that you understand the facts, information or material and can apply it to real-world scenarios, instead of just copying information. \\ \hline
+Analysis and critical thinking & Some questions may require you to analyse or interpret data or critically examine a scenario in depth. For these questions:\par show that you’ve identified any patterns or relationships, identified implications, and explained their relevance to the situation or scenario\par consider multiple perspectives, and provide well-reasoned conclusions based on evidence. \\ \hline
+Technical skills and problem solving & Some tasks may require you to demonstrate technical proficiency, for example, applying an understanding of technology, digital tools and systems:\par Use high-level technical analysis to solve problems\par Use correct tools or platforms to industry standards\par Solve problems using technical skills or discipline specific logic (for example, coding). \\ \hline
+Structure and formatting & When providing your response:\par provide your responses in the requested format\par present information clearly and in a logical order, ensuring a smooth flow\par use industry specific templates, software and tools where appropriate. \\ \hline
+Use of evidence\par  & Some questions may require you to analyse or problem-solve scenarios based on industry guidelines, regulations, or other relevant sources. For these questions:\par Support your arguments with relevant industry examples, research, or case studies\par Make sure your evidence directly connects to your points\par Explain why the evidence supports your argument and how it relates to your topic. \\ \hline
+Clear communication & Make sure your project responses are clear and professional:\par Proofread your work to ensure it is readily understood\par Ensure complete and correct use of any templates provided\par Follow any prescribed writing or technical conventions used in industry, where instructed to do so. \\ \hline
+\end{longtable}
+\section{Project marking rubric}
+This project will be graded as pass/fail based on the learner’s ability to demonstrate they meet the learning outcomes and quality guidelines.
+
+This rubric has 2 sections:
+
+Project learning outcomes
+
+Project outcome and feedback.
+
+\subsection*{Section 1 – Project learning outcomes}
+Learners must complete every task in full, demonstrate a correct or technically accurate answer, and meet the minimum quality standards expected of adult learners, as outlined in Table 6 – Quality guidelines.
+
+\begin{landscape}
+\small
+Table 7: Learning outcomes criteria
+
+\begin{longtable}{p{.07\linewidth}p{.39\linewidth}p{.08\linewidth}p{.20\linewidth}p{.08\linewidth}p{.08\linewidth}}
+\rowcolor{IATDPurple!10}
+Learning outcome (LO) & Criteria description & Project Part & Task or question & Task correct & Quality standards met \\ \hline
+\endhead
+LO1 & Identifies an appropriate machine learning approach for the business problem, correctly classifies relevant learning types, and explains how machine learning can be applied to improve business outcomes. & Part 1 & Task 1: Project scope questions & $\square$ & $\square$ \\ \hline
+LO2 & Cleans, prepares and explores the dataset using appropriate preprocessing techniques, including managing data quality issues, encoding categorical data, scaling features where required, and presenting meaningful visualisations. & Part 1 & Task 2: Data exploration questions & $\square$ & $\square$ \\ \hline
+LO3 & Applies a structured training, validation and testing process, selects appropriate evaluation metrics, and correctly interprets model performance, including identifying overfitting and underfitting. & Part 2 & Task 1: Training, validation and evaluation approach question & $\square$ & $\square$ \\ \hline
+LO4 & Selects, implements and evaluates an appropriate supervised learning algorithm, applies suitable feature preparation or feature extraction techniques, and justifies modelling decisions using evidence from the dataset. & Part 2 & Task 2: Supervised learning questions & $\square$ & $\square$ \\ \hline
+LO5 & Selects, implements and evaluates an appropriate unsupervised learning algorithm, applies dimensionality reduction techniques where appropriate, and interprets clustering results in the context of customer segmentation. & Part 2 & Task 3: Unsupervised learning questions & $\square$ & $\square$ \\ \hline
+LO6 & Implements and evaluates a semi-supervised learning approach, differentiates semi-supervised and reinforcement learning approaches, and explains suitable real-world applications of reinforcement learning in relation to business problems. & Part 2 & Task 4: Semi-supervised learning questions & $\square$ & $\square$ \\ \hline
+LO7 & Applies model optimisation techniques, including identifying and tuning relevant hyperparameters, evaluating the impact of optimisation on performance, and following appropriate machine learning lifecycle practices. & Part 2 & Task 5: Optimisation questions & $\square$ & $\square$ \\ \hline
+\end{longtable}
+\end{landscape}
+\normalsize
+\subsection*{Section 2 – Project outcome and feedback}
+Table 8 - Final grade
+
+\begin{longtable}{p{.12\linewidth}p{.12\linewidth}p{.68\linewidth}}
+\rowcolor{IATDPurple!10}
+Pass & Fail & Feedback \\ \hline
+\endhead
+$\square$ & $\square$ &  \\ \hline
+\end{longtable}
+Note: Learners must pass ALL assessment types to pass the course.
+
+\end{document}

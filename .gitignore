@@ -16,7 +16,7 @@ data/lfwcrop_color.zip
 .env
 
 # So that other students can't copy my assignment
-assignment/assignment.ipynb
+#assignment/assignment.ipynb
 
 # Temporary files
 notebook_pdf/week4_pdf_build_pca_files/*
@@ -24,3 +24,6 @@ notebook_pdf/week4_pdf_build_pca_files/*
 notebook_pdf/*.aux
 notebook_pdf/*.log
 notebook_pdf/*.out
+
+# Temporary Latex assignmnet files
+assignment/.texpadtmp/*
