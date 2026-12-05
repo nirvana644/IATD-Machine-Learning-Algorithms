@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1110" viewBox="0 0 1440 1110" role="img" aria-labelledby="title desc">
+<title id="title">Clustering algorithm families</title>
+<desc id="desc">Eight algorithm families. Green: six selected algorithms. Grey: six methods or variants not evaluated. Purple: Self-Organising Map, a separate exploratory experiment.</desc>
+<style>text {font-family:Arial, Helvetica, sans-serif;} .heading {font-size:23px;font-weight:700;fill:#172b45;} .sub {font-size:16px;fill:#637083;} .name {font-size:18px;font-weight:600;} .badge {font-size:13px;font-weight:600;}</style>
+<rect width="1440" height="1110" fill="#ffffff"/>
+<text x="56" y="64" font-size="36" font-weight="700" fill="#172b45">Clustering algorithm families</text>
+<text x="56" y="98" class="sub">Customer segmentation · primary comparison and independent SOM exploration</text>
+<rect x="56" y="124" width="16" height="16" rx="4" fill="#e8f5ed" stroke="#21824b" stroke-width="2"/>
+<text x="83" y="138" font-size="16" fill="#475467">Selected</text>
+<rect x="300" y="124" width="16" height="16" rx="4" fill="#f1f3f5" stroke="#98a2b3" stroke-width="2"/>
+<text x="327" y="138" font-size="16" fill="#475467">Not evaluated</text>
+<rect x="570" y="124" width="16" height="16" rx="4" fill="#f2eafd" stroke="#8a56c2" stroke-width="2"/>
+<text x="597" y="138" font-size="16" fill="#475467">Exploratory</text>
+<g id="family-1"><rect x="56" y="174" width="652" height="192" rx="14" fill="#fcfdff" stroke="#dce3eb"/>
+<text x="78" y="207" class="heading">Centroid-based</text><text x="78" y="232" class="sub">Represent groups using centroids</text>
+<rect x="78" y="246" width="608" height="30" rx="6" fill="#e8f5ed"/><rect x="78" y="246" width="4" height="30" rx="2" fill="#21824b"/><text x="92" y="267" class="name" fill="#175e37">K-Means</text><text x="672" y="266" text-anchor="end" class="badge" fill="#175e37">Selected</text>
+<rect x="78" y="282" width="608" height="30" rx="6" fill="#f1f3f5"/><rect x="78" y="282" width="4" height="30" rx="2" fill="#98a2b3"/><text x="92" y="303" class="name" fill="#475467">Bisecting K-Means</text><text x="672" y="302" text-anchor="end" class="badge" fill="#475467">Not evaluated</text>
+</g>
+<g id="family-2"><rect x="732" y="174" width="652" height="192" rx="14" fill="#fcfdff" stroke="#dce3eb"/>
+<text x="754" y="207" class="heading">Exemplar-based</text><text x="754" y="232" class="sub">Select representative observations</text>
+<rect x="754" y="246" width="608" height="30" rx="6" fill="#f1f3f5"/><rect x="754" y="246" width="4" height="30" rx="2" fill="#98a2b3"/><text x="768" y="267" class="name" fill="#475467">Affinity Propagation</text><text x="1348" y="266" text-anchor="end" class="badge" fill="#475467">Not evaluated</text>
+</g>
+<g id="family-3"><rect x="56" y="382" width="652" height="192" rx="14" fill="#fcfdff" stroke="#dce3eb"/>
+<text x="78" y="415" class="heading">Density-mode seeking</text><text x="78" y="440" class="sub">Find local peaks in data density</text>
+<rect x="78" y="454" width="608" height="30" rx="6" fill="#f1f3f5"/><rect x="78" y="454" width="4" height="30" rx="2" fill="#98a2b3"/><text x="92" y="475" class="name" fill="#475467">Mean Shift</text><text x="672" y="474" text-anchor="end" class="badge" fill="#475467">Not evaluated</text>
+</g>
+<g id="family-4"><rect x="732" y="382" width="652" height="192" rx="14" fill="#fcfdff" stroke="#dce3eb"/>
+<text x="754" y="415" class="heading">Hierarchical</text><text x="754" y="440" class="sub">Build hierarchical or tree-based groups</text>
+<rect x="754" y="454" width="608" height="30" rx="6" fill="#e8f5ed"/><rect x="754" y="454" width="4" height="30" rx="2" fill="#21824b"/><text x="768" y="475" class="name" fill="#175e37">Ward (Agglomerative)</text><text x="1348" y="474" text-anchor="end" class="badge" fill="#175e37">Selected</text>
+<rect x="754" y="490" width="608" height="30" rx="6" fill="#f1f3f5"/><rect x="754" y="490" width="4" height="30" rx="2" fill="#98a2b3"/><text x="768" y="511" class="name" fill="#475467">Other agglomerative linkages</text><text x="1348" y="510" text-anchor="end" class="badge" fill="#475467">Not evaluated</text>
+<rect x="754" y="526" width="608" height="30" rx="6" fill="#f1f3f5"/><rect x="754" y="526" width="4" height="30" rx="2" fill="#98a2b3"/><text x="768" y="547" class="name" fill="#475467">BIRCH</text><text x="1348" y="546" text-anchor="end" class="badge" fill="#475467">Not evaluated</text>
+</g>
+<g id="family-5"><rect x="56" y="590" width="652" height="192" rx="14" fill="#fcfdff" stroke="#dce3eb"/>
+<text x="78" y="623" class="heading">Density-based</text><text x="78" y="648" class="sub">Identify dense regions and noise</text>
+<rect x="78" y="662" width="608" height="30" rx="6" fill="#e8f5ed"/><rect x="78" y="662" width="4" height="30" rx="2" fill="#21824b"/><text x="92" y="683" class="name" fill="#175e37">DBSCAN</text><text x="672" y="682" text-anchor="end" class="badge" fill="#175e37">Selected</text>
+<rect x="78" y="698" width="608" height="30" rx="6" fill="#e8f5ed"/><rect x="78" y="698" width="4" height="30" rx="2" fill="#21824b"/><text x="92" y="719" class="name" fill="#175e37">HDBSCAN</text><text x="672" y="718" text-anchor="end" class="badge" fill="#175e37">Selected</text>
+<rect x="78" y="734" width="608" height="30" rx="6" fill="#f1f3f5"/><rect x="78" y="734" width="4" height="30" rx="2" fill="#98a2b3"/><text x="92" y="755" class="name" fill="#475467">OPTICS</text><text x="672" y="754" text-anchor="end" class="badge" fill="#475467">Not evaluated</text>
+</g>
+<g id="family-6"><rect x="732" y="590" width="652" height="192" rx="14" fill="#fcfdff" stroke="#dce3eb"/>
+<text x="754" y="623" class="heading">Graph-based</text><text x="754" y="648" class="sub">Partition a graph of similarities</text>
+<rect x="754" y="662" width="608" height="30" rx="6" fill="#e8f5ed"/><rect x="754" y="662" width="4" height="30" rx="2" fill="#21824b"/><text x="768" y="683" class="name" fill="#175e37">Spectral Clustering</text><text x="1348" y="682" text-anchor="end" class="badge" fill="#175e37">Selected</text>
+</g>
+<g id="family-7"><rect x="56" y="798" width="652" height="192" rx="14" fill="#fcfdff" stroke="#dce3eb"/>
+<text x="78" y="831" class="heading">Probabilistic</text><text x="78" y="856" class="sub">Model underlying probability distributions</text>
+<rect x="78" y="870" width="608" height="30" rx="6" fill="#e8f5ed"/><rect x="78" y="870" width="4" height="30" rx="2" fill="#21824b"/><text x="92" y="891" class="name" fill="#175e37">Gaussian Mixture Models (GMM)</text><text x="672" y="890" text-anchor="end" class="badge" fill="#175e37">Selected</text>
+</g>
+<g id="family-8"><rect x="732" y="798" width="652" height="192" rx="14" fill="#fcfdff" stroke="#dce3eb"/>
+<text x="754" y="831" class="heading">Neural-network-based</text><text x="754" y="856" class="sub">Competitive learning · separate experiment</text>
+<rect x="754" y="870" width="608" height="30" rx="6" fill="#f2eafd"/><rect x="754" y="870" width="4" height="30" rx="2" fill="#8a56c2"/><text x="768" y="891" class="name" fill="#6836a0">Self-Organising Map (SOM)</text><text x="1348" y="890" text-anchor="end" class="badge" fill="#6836a0">Exploratory</text>
+</g>
+<path d="M56 1022 H1384" stroke="#dce3eb"/>
+<text x="56" y="1050" class="sub">Families overlap: HDBSCAN is also hierarchical; Bisecting K-Means uses hierarchical partitioning.</text>
+<text x="56" y="1077" class="sub">Ward is an agglomerative linkage. “Selected” means included in the six-algorithm comparison, not the winning model.</text>
+</svg>

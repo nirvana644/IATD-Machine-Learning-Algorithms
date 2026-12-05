@@ -45,3 +45,6 @@ kneed # Automatically detect the elbow in the K-Means inertia curve. Used in 4_a
 biopython     # Parse PDB/mmCIF protein structures
 py3Dmol       # Interactive 3D molecular visualisation
 requests      # Download protein structures from AlphaFold API
+
+# Optional dependency for the separate SOM exploratory experiment.
+MiniSom==2.3.5

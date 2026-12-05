@@ -54,3 +54,29 @@ and three separate Jupyter notebooks (`SupLearning`, `UnsupLearning`, and
 Confirm IATD accepts a PDF before submitting this LaTeX output; otherwise transfer
 the completed answers into the original Word template. Original page references
 in the brief are preserved and refer to the Word document.
+
+
+### Prompt for the SOM experiment
+
+```markdown
+Add a separate section titled **Exploratory Experiment: Self-Organising Maps (SOM)** after the existing clustering model selection and evaluation.
+
+The objective is to explore unsupervised neural networks rather than reopen the existing model selection process.
+
+Requirements:
+
+- Preserve the existing six clustering algorithms, results and conclusions.
+- Reuse the existing preprocessed and standardised training dataset.
+- Implement SOM using MiniSom.
+- Assign customers to their Best Matching Units (BMUs), without applying an additional clustering algorithm.
+- Perform a small independent hyperparameter search across map dimensions, learning rates and neighbourhood widths, using multiple random seeds.
+- Evaluate Silhouette, Davies–Bouldin and Calinski–Harabasz scores in the original standardised feature space.
+- Include quantisation error, topographic error, cluster sizes and empty neurons.
+- Include U-Matrix, hit map, component planes and a 3D customer segmentation scatter plot.
+- Compare SOM against the previously obtained K-Means training results without rerunning the other algorithms.
+- Do not use the holdout dataset for hyperparameter optimisation.
+- Explain the mathematical foundations of SOM using Markdown and LaTeX formulas.
+- Provide an independent conclusion discussing performance, interpretability, limitations and educational value.
+
+Keep the implementation self-contained and avoid modifying the existing clustering pipeline unless strictly necessary.
+```
