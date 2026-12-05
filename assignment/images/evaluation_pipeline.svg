@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1560" viewBox="0 0 1400 1560" role="img" aria-labelledby="title desc">
+<title id="title">How the complete evaluation pipeline works</title>
+<desc id="desc">200 customers split into 150 training and 50 reserved. Five fixed overlapping training subsamples of 120 customers support 190 configurations and 950 fits. The same observations are fitted and scored. Four algorithm winners are refitted on all training customers, followed by final selection using separation, stability, profiles and operational suitability. Selected K-Means assigns the 50 unseen customers. The reserved branch bypasses model selection.</desc>
+<defs><marker id="blue-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#2563eb"/></marker><marker id="orange-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#d97706"/></marker></defs>
+<style>text {font-family:Arial,Helvetica,sans-serif;fill:#172b4d} .title {font-size:34px;font-weight:700} .heading {font-size:24px;font-weight:700} .body {font-size:20px} .small {font-size:17px} .blue {fill:#1d4ed8} .orange {fill:#9a4c00} .muted {fill:#52647d}</style>
+<rect width="1400" height="1560" fill="white"/>
+
+<text x="60" y="65" class="title" text-anchor="start">How the complete evaluation pipeline works</text>
+<text x="60" y="101" class="body muted" text-anchor="start">Internal clustering evaluation → model selection → unseen-customer assignment</text>
+<rect id="all-customers" x="440" y="135" width="520" height="82" rx="18" fill="#f1f5f9" stroke="#bac5d5" stroke-width="2"/>
+<text x="700" y="185" class="heading" text-anchor="middle">200 customers</text>
+<path d="M700 217 V242 H470 V270" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#blue-arrow)"/>
+<path d="M700 242 H1150 V270" fill="none" stroke="#d97706" stroke-width="3" marker-end="url(#orange-arrow)"/>
+<rect id="training" x="60" y="270" width="820" height="90" rx="18" fill="#eff6ff" stroke="#93b4f4" stroke-width="2"/>
+<text x="470" y="309" class="heading blue" text-anchor="middle">150 training customers</text>
+<text x="470" y="338" class="body" text-anchor="middle">Used for search, refits and final model selection</text>
+<rect id="reserved" x="980" y="270" width="340" height="130" rx="18" fill="#fff7ed" stroke="#f4b368" stroke-width="2"/>
+<text x="1150" y="310" class="heading orange" text-anchor="middle">50 reserved customers</text>
+<text x="1150" y="344" class="body" text-anchor="middle">Unseen during search</text>
+<text x="1150" y="372" class="body" text-anchor="middle">and model selection</text>
+<path d="M470 360 V400" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#blue-arrow)"/>
+<rect id="subsamples" x="60" y="400" width="820" height="225" rx="18" fill="#eff6ff" stroke="#93b4f4" stroke-width="2"/>
+<text x="90" y="437" class="heading blue" text-anchor="start">1  Five fixed overlapping subsamples</text>
+<text x="90" y="467" class="body" text-anchor="start">Each contains 120 of the 150 training customers (80%).</text>
+<text x="152" y="502" class="small" text-anchor="middle">Subsample 1</text>
+<rect x="91" y="519" width="20" height="32" rx="4" fill="#dbe4f0"/>
+<rect x="116" y="519" width="20" height="32" rx="4" fill="#2563eb"/>
+<rect x="141" y="519" width="20" height="32" rx="4" fill="#2563eb"/>
+<rect x="166" y="519" width="20" height="32" rx="4" fill="#2563eb"/>
+<rect x="191" y="519" width="20" height="32" rx="4" fill="#2563eb"/>
+<text x="152" y="579" class="small blue" text-anchor="middle">120 / 150</text>
+<text x="304" y="502" class="small" text-anchor="middle">Subsample 2</text>
+<rect x="243" y="519" width="20" height="32" rx="4" fill="#2563eb"/>
+<rect x="268" y="519" width="20" height="32" rx="4" fill="#dbe4f0"/>
+<rect x="293" y="519" width="20" height="32" rx="4" fill="#2563eb"/>
+<rect x="318" y="519" width="20" height="32" rx="4" fill="#2563eb"/>
+<rect x="343" y="519" width="20" height="32" rx="4" fill="#2563eb"/>
+<text x="304" y="579" class="small blue" text-anchor="middle">120 / 150</text>
+<text x="456" y="502" class="small" text-anchor="middle">Subsample 3</text>
+<rect x="395" y="519" width="20" height="32" rx="4" fill="#2563eb"/>
+<rect x="420" y="519" width="20" height="32" rx="4" fill="#2563eb"/>
+<rect x="445" y="519" width="20" height="32" rx="4" fill="#dbe4f0"/>
+<rect x="470" y="519" width="20" height="32" rx="4" fill="#2563eb"/>
+<rect x="495" y="519" width="20" height="32" rx="4" fill="#2563eb"/>
+<text x="456" y="579" class="small blue" text-anchor="middle">120 / 150</text>
+<text x="608" y="502" class="small" text-anchor="middle">Subsample 4</text>
+<rect x="547" y="519" width="20" height="32" rx="4" fill="#2563eb"/>
+<rect x="572" y="519" width="20" height="32" rx="4" fill="#2563eb"/>
+<rect x="597" y="519" width="20" height="32" rx="4" fill="#2563eb"/>
+<rect x="622" y="519" width="20" height="32" rx="4" fill="#dbe4f0"/>
+<rect x="647" y="519" width="20" height="32" rx="4" fill="#2563eb"/>
+<text x="608" y="579" class="small blue" text-anchor="middle">120 / 150</text>
+<text x="760" y="502" class="small" text-anchor="middle">Subsample 5</text>
+<rect x="699" y="519" width="20" height="32" rx="4" fill="#2563eb"/>
+<rect x="724" y="519" width="20" height="32" rx="4" fill="#2563eb"/>
+<rect x="749" y="519" width="20" height="32" rx="4" fill="#2563eb"/>
+<rect x="774" y="519" width="20" height="32" rx="4" fill="#2563eb"/>
+<rect x="799" y="519" width="20" height="32" rx="4" fill="#dbe4f0"/>
+<text x="760" y="579" class="small blue" text-anchor="middle">120 / 150</text>
+<text x="90" y="608" class="small muted" text-anchor="start">Illustrative membership only: blue = included; grey = omitted.</text>
+<path d="M470 625 V660" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#blue-arrow)"/>
+<rect id="grid-search" x="60" y="660" width="820" height="245" rx="18" fill="#eff6ff" stroke="#93b4f4" stroke-width="2"/>
+<text x="90" y="699" class="heading blue" text-anchor="start">2  GridSearchCV parameter search</text>
+<text x="90" y="738" class="heading" text-anchor="start">190 configurations × 5 subsamples = 950 fits</text>
+<text x="90" y="775" class="body" text-anchor="start">K-Means  •  GMM  •  Agglomerative  •  Spectral</text>
+<text x="90" y="809" class="body" text-anchor="start">Same observations used to fit and score each configuration.</text>
+<text x="90" y="839" class="small" text-anchor="start">With / without 2-component PCA; separation scored before PCA.</text>
+<text x="90" y="877" class="small blue" text-anchor="start">Internal subsample evaluation — not held-out cross-validation.</text>
+<path d="M470 905 V940" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#blue-arrow)"/>
+<rect id="four-refits" x="60" y="940" width="820" height="115" rx="18" fill="#eff6ff" stroke="#93b4f4" stroke-width="2"/>
+<text x="90" y="979" class="heading blue" text-anchor="start">3  Four best configurations refitted on all 150</text>
+<text x="90" y="1014" class="body" text-anchor="start">One winner per algorithm → four additional refits (954 total fits).</text>
+<path d="M470 1055 V1090" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#blue-arrow)"/>
+<rect id="selection" x="60" y="1090" width="820" height="125" rx="18" fill="#eff6ff" stroke="#93b4f4" stroke-width="2"/>
+<text x="90" y="1129" class="heading blue" text-anchor="start">4  Final selection using training customers</text>
+<text x="90" y="1166" class="body" text-anchor="start">Separation  •  Membership stability  •  Customer profiles</text>
+<text x="90" y="1195" class="body" text-anchor="start">Operational suitability → select K-Means</text>
+<path d="M470 1215 V1250" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#blue-arrow)"/>
+<rect id="selected-model" x="60" y="1250" width="820" height="92" rx="18" fill="#eff6ff" stroke="#93b4f4" stroke-width="2"/>
+<text x="90" y="1287" class="heading blue" text-anchor="start">5  Selected K-Means + fitted preprocessing</text>
+<text x="90" y="1320" class="body" text-anchor="start">Keep the model fitted on the 150 training customers.</text>
+<path d="M1150 400 V1408 H880" fill="none" stroke="#d97706" stroke-width="3" marker-end="url(#orange-arrow)"/>
+<text x="1150" y="710" class="heading orange" text-anchor="middle">HOLDOUT BYPASS</text>
+<text x="1150" y="751" class="body orange" text-anchor="middle">No fitting</text>
+<text x="1150" y="785" class="body orange" text-anchor="middle">No tuning</text>
+<text x="1150" y="819" class="body orange" text-anchor="middle">No model selection</text>
+<text x="1150" y="1224" class="body orange" text-anchor="middle">Apply only after</text>
+<text x="1150" y="1256" class="body orange" text-anchor="middle">the model is selected</text>
+<path d="M470 1342 V1377" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#blue-arrow)"/>
+<rect id="predict-holdout" x="60" y="1377" width="820" height="108" rx="18" fill="#fff7ed" stroke="#f4b368" stroke-width="2"/>
+<text x="90" y="1416" class="heading orange" text-anchor="start">6  Predict clusters for the 50 unseen customers</text>
+<text x="90" y="1452" class="body" text-anchor="start">Transform with fitted preprocessing → K-Means.predict; no refit.</text>
+<text x="60" y="1527" class="small blue" text-anchor="start">Blue: training / model development</text>
+<text x="570" y="1527" class="small orange" text-anchor="start">Orange: reserved customers / final assignment</text>
+</svg>
