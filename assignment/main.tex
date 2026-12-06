@@ -666,6 +666,104 @@ Figure~\ref{fig:hyperparameter-improvements} compares the stored tuning results 
 
 
 \clearpage
+\section*{Glossary of terms and acronyms}
+\addcontentsline{toc}{section}{Glossary of terms and acronyms}
+\label{sec:glossary}
+The following definitions explain the terminology used in the responses, notebook figures and appendices. Acronyms such as RF and ST-Forest refer to the same model families throughout the document.
+
+\subsection*{Acronyms and model abbreviations}
+\begin{longtable}{>{\raggedright\arraybackslash\bfseries\color{IATDPurple}}p{.18\linewidth}>{\raggedright\arraybackslash}p{.74\linewidth}}
+\toprule
+\rowcolor{IATDPurple!10}
+Acronym & Meaning and use in this assignment \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{IATDPurple!10}
+Acronym & Meaning and use in this assignment (continued) \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+AI & Artificial Intelligence: the broader field concerned with systems that perform tasks requiring capabilities such as learning, prediction and decision-making. \\
+AP & Average Precision: a summary of a precision--recall curve, weighting precision by increases in recall. Used to assess buyer ranking. \\
+ARI & Adjusted Rand Index: agreement between two partitions, adjusted for chance. A value of 1 means identical partitions up to group-label permutation. \\
+AUC & Area Under the Curve. In this assignment, AUC normally means ROC-AUC, rather than area under a precision--recall curve. \\
+BMU & Best Matching Unit: the SOM neuron whose prototype is closest to a customer's feature vector. \\
+CH & Calinski--Harabasz index: a clustering score comparing between-group and within-group dispersion. Higher values indicate stronger separation under this criterion. \\
+CSV & Comma-Separated Values: the tabular text format of the original customer dataset. \\
+CV & Cross-Validation: repeated fitting and validation on different partitions of the development data. \\
+DB & Davies--Bouldin index: a clustering score based on within-group dispersion relative to separation between groups. Lower is better. \\
+DBSCAN & Density-Based Spatial Clustering of Applications with Noise: a method that forms groups from dense regions and can label observations as noise. \\
+F1 & Harmonic mean of precision and recall. Here the positive class is Buy = 1. \\
+FN / FP & False Negative / False Positive: respectively, an actual buyer predicted not to buy, or a non-buyer predicted to buy. \\
+GMM & Gaussian Mixture Model: a probabilistic model representing data using multiple Gaussian components, which can provide group-membership probabilities. \\
+HDBSCAN & Hierarchical Density-Based Spatial Clustering of Applications with Noise: a density-based method that builds a hierarchy and selects clusters from it. \\
+IQR & Interquartile Range: the interval between the 25th and 75th percentiles, shown by a box in a box plot. \\
+KDE & Kernel Density Estimation: a smoothed estimate of a distribution, used in feature-density plots. \\
+KNN & K-Nearest Neighbours: a classifier that predicts from the labels of nearby training observations. \\
+LP & Label Propagation: a semi-supervised method that propagates label information through similarities between observations while fixing known training labels. \\
+LR / LogReg & Logistic Regression: a classifier modelling the log-odds of purchase as a linear combination of features. \\
+LS & Label Spreading: a semi-supervised graph method that combines propagated information with the original labels through soft clamping. \\
+ML & Machine Learning: methods that learn patterns or predictive relationships from data. \\
+MLP & Multi-Layer Perceptron: a feed-forward neural network used here as a classification candidate. \\
+PCA & Principal Component Analysis: a linear transformation to orthogonal components that successively capture the greatest variance. \\
+QE & Quantisation Error: for SOM, the mean Euclidean distance from each customer to its BMU prototype. Lower indicates closer prototype representation. \\
+RBF & Radial Basis Function: a similarity function used in graph-based methods; its width is controlled by the kernel parameter \texttt{gamma}. \\
+RF / Forest & Random Forest: an ensemble of decision trees. For classification, the fitted forest averages the trees' class probabilities to make predictions. \\
+RL & Reinforcement Learning: learning a policy for choosing actions to maximise cumulative reward through interaction with an environment. \\
+ROC / ROC-AUC & Receiver Operating Characteristic / area under that curve. The curve plots true-positive rate against false-positive rate across thresholds; ROC-AUC measures ranking performance, not classification accuracy. \\
+SD & Standard Deviation: a measure of variability. Fold SD describes variation between fold scores; it is not a confidence interval. \\
+SOM & Self-Organising Map: an unsupervised neural method that learns prototypes arranged on a lattice through competitive learning and neighbourhood updates. \\
+ST & Self-training: repeatedly adding sufficiently confident predictions for unlabelled observations as pseudo-labels and refitting the classifier. ST-Forest, ST-MLP and ST-KNN identify the base classifier. \\
+SVM & Support Vector Machine: a classifier that learns a separating boundary with a margin; kernels can represent nonlinear boundaries. \\
+TE & Topographic Error: for SOM, the proportion of observations whose first and second BMUs are not adjacent under the specified lattice-neighbour definition. \\
+TN / TP & True Negative / True Positive: respectively, a correctly predicted non-buyer or buyer. \\
+\end{longtable}
+
+\subsection*{Data, evaluation and learning concepts}
+\begin{longtable}{>{\raggedright\arraybackslash\bfseries\color{IATDPurple}}p{.25\linewidth}>{\raggedright\arraybackslash}p{.67\linewidth}}
+\toprule
+\rowcolor{IATDPurple!10}
+Term & Definition \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{IATDPurple!10}
+Term & Definition (continued) \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Accuracy & Proportion of observations classified correctly. It can hide poor detection of the minority class. \\
+Balanced accuracy & Mean recall across classes, giving buyers and non-buyers equal weight in this binary problem. \\
+Baseline & A reference model used to judge whether a more complex procedure adds value. Examples include majority-class and limited-label classifiers. \\
+Buy & The purchase target: 0 means no purchase and 1 means purchase. A value of $-1$ is used only as a training-label mask, not as a third purchase class. \\
+Centroid / prototype & A representative point for a group. K-Means centroids are group means; SOM prototypes are learned weights and need not equal the means of assigned customers. \\
+Class imbalance & Unequal numbers of observations in the target classes. This dataset has more non-buyers than buyers. \\
+Confirmation bias & In self-training, the risk that incorrect pseudo-labels reinforce the classifier's existing errors. \\
+Confusion matrix & Counts of correct and incorrect predictions by actual and predicted class: TN, FP, FN and TP. \\
+Data leakage & Information from outside the intended fitting data influencing model development or preprocessing, potentially making evaluation too optimistic. \\
+Decision threshold & A cutoff used to turn a prediction score or probability into a class decision. The self-training confidence threshold instead determines whether a pseudo-label is accepted. \\
+Feature / target & A feature is an input such as age or income. A target is the outcome to predict, here Buy. CustomerID is an identifier rather than a predictor. \\
+Holdout / test set & Customers reserved for evaluation after model selection. This assignment's holdout is not historically unseen, because supervised results were inspected during development. \\
+Hyperparameter & A setting chosen outside the model's parameter-fitting process, such as tree depth, cluster count or pseudo-labelling threshold. \\
+Imputation & Replacing missing feature values with estimates, such as a median learned from fitting data. \\
+Internal clustering score & A measure based on the geometry of a partition rather than known outcome labels. Scoring fitted training groups is not held-out validation. \\
+Label masking & Hiding known training outcomes to simulate unlabelled data. Here, 105 of 150 training labels are masked, while the 50 test labels remain intact. \\
+Out-of-fold prediction & A prediction for a validation observation made by a model fitted without that observation. \\
+Overfitting / underfitting & Overfitting captures sample-specific patterns that do not generalise well. Underfitting fails to capture useful relationships because the model or fitting procedure is insufficient. \\
+Precision / recall & Buyer precision is TP/(TP+FP): the share of predicted buyers who actually bought. Buyer recall is TP/(TP+FN): the share of actual buyers identified. \\
+Pseudo-label & A model-generated class assigned to an unlabelled observation and subsequently used in fitting. It is not verified ground truth. \\
+Semi-supervised learning & Learning a known prediction target from a mixture of labelled and unlabelled observations. Benefit depends on how unlabelled feature structure relates to the target. \\
+Silhouette & A score comparing an observation's mean distance within its group with its mean distance to the nearest alternative group. Values range from $-1$ to 1; higher is better. \\
+Standardisation & Rescaling a feature using a fitted mean and standard deviation, typically to give zero mean and unit variance in the fitting data. \\
+Stratification & Constructing partitions that approximately preserve the target-class proportions. \\
+Supervised learning & Learning to predict known targets from labelled examples. \\
+U-Matrix / hit map & SOM visualisations of distances between neighbouring prototypes and counts of observations assigned to each neuron, respectively. \\
+Unsupervised learning & Discovering structure without using target labels to guide the learning process, as in customer segmentation. \\
+\end{longtable}
+
 \begin{thebibliography}{99}
 \addcontentsline{toc}{section}{References}
 \raggedright
