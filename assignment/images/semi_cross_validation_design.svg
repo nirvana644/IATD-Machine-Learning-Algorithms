@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1180" viewBox="0 0 1400 1180" role="img" aria-labelledby="title desc">
+<title id="title">How the semi-supervised cross-validation works</title>
+<desc id="desc">The 150 training customers contain 45 labelled and 105 unlabelled customers; the 50 holdout customers bypass model development. Only the 45 labelled customers are split into five stratified folds of nine, repeated ten times. In each fold, nine labelled customers are validated. Semi-supervised models fit on the remaining 36 labelled customers plus all 105 unlabelled customers. The limited-label baseline with matched preprocessing fits imputation and scaling on the same 141 customers but its classifier uses only the 36 labelled customers. The labelled-only baseline fits everything on the 36 labelled customers. The fully supervised reference fits on the same 141 customers using their original labels. Validation customers are never used for fitting, not even as unlabelled customers.</desc>
+<defs>
+<marker id="blue-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#2563eb"/></marker>
+<marker id="orange-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#d97706"/></marker>
+<marker id="grey-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#52647d"/></marker>
+<pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="white"/><line x1="0" y1="0" x2="0" y2="10" stroke="#94a3b8" stroke-width="3"/></pattern>
+</defs>
+<style>text {font-family:Arial,Helvetica,sans-serif;fill:#172b4d} .title {font-size:34px;font-weight:700} .heading {font-size:24px;font-weight:700} .body {font-size:20px} .small {font-size:17px} .blue {fill:#1d4ed8} .orange {fill:#9a4c00} .muted {fill:#52647d} .white {fill:white}</style>
+<rect width="1400" height="1180" fill="white"/>
+
+<text x="60" y="65" class="title">How the semi-supervised cross-validation works</text>
+<text x="60" y="101" class="body muted">Labelled customers are split into folds; unlabelled customers only ever join the fitting side</text>
+
+<!-- Top: partition -->
+<rect x="440" y="130" width="520" height="70" rx="18" fill="#f1f5f9" stroke="#bac5d5" stroke-width="2"/>
+<text x="700" y="174" class="heading" text-anchor="middle">200 customers</text>
+<path d="M700 200 V222 H470 V245" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#blue-arrow)"/>
+<path d="M700 222 H1150 V245" fill="none" stroke="#d97706" stroke-width="3" marker-end="url(#orange-arrow)"/>
+<rect x="60" y="245" width="820" height="150" rx="18" fill="#eff6ff" stroke="#93b4f4" stroke-width="2"/>
+<text x="470" y="282" class="heading blue" text-anchor="middle">150 training customers</text>
+<rect x="90" y="300" width="230" height="70" rx="10" fill="#334155"/>
+<text x="205" y="331" class="body white" text-anchor="middle" font-weight="700">45 labelled</text>
+<text x="205" y="356" class="small white" text-anchor="middle">27 non-buyers, 18 buyers</text>
+<rect x="335" y="300" width="515" height="70" rx="10" fill="#94a3b8"/>
+<text x="592" y="331" class="body" text-anchor="middle" font-weight="700">105 unlabelled (Buy = −1)</text>
+<text x="592" y="356" class="small" text-anchor="middle">features only during model development</text>
+<rect x="980" y="245" width="360" height="150" rx="18" fill="#fff7ed" stroke="#f4b368" stroke-width="2"/>
+<text x="1160" y="290" class="heading orange" text-anchor="middle">50 holdout customers</text>
+<text x="1160" y="325" class="body" text-anchor="middle">Not passed to any</text>
+<text x="1160" y="352" class="body" text-anchor="middle">cross-validation function</text>
+
+<!-- Folds -->
+<path d="M205 395 V430" fill="none" stroke="#52647d" stroke-width="3" marker-end="url(#grey-arrow)"/>
+<rect x="60" y="430" width="1280" height="150" rx="18" fill="#f8fafc" stroke="#bac5d5" stroke-width="2"/>
+<text x="90" y="468" class="heading">1  Split only the 45 labelled customers: stratified 5 folds × 10 repeats (seed 42)</text>
+<g transform="translate(90,490)">
+<rect x="0" y="0" width="150" height="56" rx="8" fill="#00b894"/><text x="75" y="35" class="body" text-anchor="middle" font-weight="700">Validation</text>
+<rect x="160" y="0" width="150" height="56" rx="8" fill="#334155"/><text x="235" y="35" class="body white" text-anchor="middle">Fitting</text>
+<rect x="320" y="0" width="150" height="56" rx="8" fill="#334155"/><text x="395" y="35" class="body white" text-anchor="middle">Fitting</text>
+<rect x="480" y="0" width="150" height="56" rx="8" fill="#334155"/><text x="555" y="35" class="body white" text-anchor="middle">Fitting</text>
+<rect x="640" y="0" width="150" height="56" rx="8" fill="#334155"/><text x="715" y="35" class="body white" text-anchor="middle">Fitting</text>
+<text x="820" y="25" class="body">Each fold: 9 validation customers</text>
+<text x="820" y="52" class="body">(3–4 buyers) and 36 labelled for fitting</text>
+</g>
+
+<!-- Conditions -->
+<path d="M700 580 V615" fill="none" stroke="#52647d" stroke-width="3" marker-end="url(#grey-arrow)"/>
+<text x="90" y="650" class="heading">2  Fit each condition on its rows, then score the same 9 validation customers</text>
+
+<g transform="translate(60,675)">
+<text x="0" y="36" class="body" font-weight="700">Semi-supervised</text>
+<rect x="420" y="10" width="180" height="40" rx="6" fill="#334155"/><text x="510" y="37" class="small white" text-anchor="middle">36 labelled</text>
+<rect x="608" y="10" width="420" height="40" rx="6" fill="#94a3b8"/><text x="818" y="37" class="small" text-anchor="middle">105 unlabelled (−1)</text>
+<rect x="1036" y="10" width="110" height="40" rx="6" fill="#00b894"/><text x="1091" y="37" class="small" text-anchor="middle">9 val.</text>
+
+<text x="0" y="106" class="body" font-weight="700">Limited-label, matched</text>
+<text x="0" y="130" class="small muted">preprocessing on 141; classifier on 36</text>
+<rect x="420" y="80" width="180" height="40" rx="6" fill="#334155"/><text x="510" y="107" class="small white" text-anchor="middle">36 labelled</text>
+<rect x="608" y="80" width="420" height="40" rx="6" fill="url(#hatch)" stroke="#94a3b8" stroke-width="2"/><rect x="700" y="88" width="236" height="26" rx="4" fill="white"/><text x="818" y="107" class="small" text-anchor="middle"><tspan font-weight="700">imputer and scaler only</tspan></text>
+<rect x="1036" y="80" width="110" height="40" rx="6" fill="#00b894"/><text x="1091" y="107" class="small" text-anchor="middle">9 val.</text>
+
+<text x="0" y="186" class="body" font-weight="700">Limited-label, labelled-only</text>
+<text x="0" y="210" class="small muted">everything fitted on 36</text>
+<rect x="420" y="160" width="180" height="40" rx="6" fill="#334155"/><text x="510" y="187" class="small white" text-anchor="middle">36 labelled</text>
+<rect x="608" y="160" width="420" height="40" rx="6" fill="white" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 6"/><text x="818" y="187" class="small muted" text-anchor="middle">not used</text>
+<rect x="1036" y="160" width="110" height="40" rx="6" fill="#00b894"/><text x="1091" y="187" class="small" text-anchor="middle">9 val.</text>
+
+<text x="0" y="266" class="body" font-weight="700">Fully supervised reference</text>
+<text x="0" y="290" class="small muted">uses the original (masked) labels</text>
+<rect x="420" y="240" width="180" height="40" rx="6" fill="#334155"/><text x="510" y="267" class="small white" text-anchor="middle">36 labelled</text>
+<rect x="608" y="240" width="420" height="40" rx="6" fill="#ee7fac"/><text x="818" y="267" class="small" text-anchor="middle">105 with original labels</text>
+<rect x="1036" y="240" width="110" height="40" rx="6" fill="#00b894"/><text x="1091" y="267" class="small" text-anchor="middle">9 val.</text>
+</g>
+
+<rect x="60" y="990" width="1280" height="140" rx="18" fill="#f1f5f9" stroke="#bac5d5" stroke-width="2"/>
+<text x="90" y="1030" class="heading">3  Report mean ± SD over the 50 validation folds, and per-fold paired differences</text>
+<text x="90" y="1066" class="body">Validation customers are never fitted, not even as unlabelled customers. Imputation and scaling</text>
+<text x="90" y="1096" class="body">are refitted in every fold. Each labelled customer is validated exactly once per repeat.</text>
+</svg>
