@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="960" viewBox="0 0 1400 960" role="img" aria-labelledby="title desc">
+<title id="title">How Self-training uses unlabelled customers</title>
+<desc id="desc">Schematic of the Self-training loop. A base classifier is fitted on the labelled customers, predicts class probabilities for the unlabelled customers, selects predictions whose confidence reaches a threshold or the k most confident, adds them as pseudo-labels and repeats. The loop stops when no new pseudo-labels are added, all customers are labelled or the iteration limit is reached. Pseudo-labels are never revised.</desc>
+<defs>
+<marker id="blue-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#2563eb"/></marker>
+<marker id="orange-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#d97706"/></marker>
+<marker id="grey-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#52647d"/></marker>
+</defs>
+<style>text {font-family:Arial,Helvetica,sans-serif;fill:#172b4d} .title {font-size:34px;font-weight:700} .heading {font-size:24px;font-weight:700} .body {font-size:20px} .small {font-size:17px} .blue {fill:#1d4ed8} .orange {fill:#9a4c00} .muted {fill:#52647d}</style>
+<rect width="1400" height="960" fill="white"/>
+
+<text x="60" y="65" class="title">How Self-training uses unlabelled customers</text>
+<text x="60" y="101" class="body muted">Schematic only: illustrates the algorithm, not experimental results</text>
+
+<!-- Inputs -->
+<rect x="60" y="135" width="600" height="110" rx="18" fill="#eff6ff" stroke="#93b4f4" stroke-width="2"/>
+<text x="360" y="178" class="heading blue" text-anchor="middle">Labelled customers L</text>
+<text x="360" y="212" class="body" text-anchor="middle">Features and known Buy (0 or 1)</text>
+<rect x="740" y="135" width="600" height="110" rx="18" fill="#f1f5f9" stroke="#bac5d5" stroke-width="2"/>
+<text x="1040" y="178" class="heading" text-anchor="middle">Unlabelled customers U</text>
+<text x="1040" y="212" class="body" text-anchor="middle">Features only; Buy stored as −1</text>
+<path d="M360 245 V290" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#blue-arrow)"/>
+<path d="M1040 245 V420" fill="none" stroke="#52647d" stroke-width="3" marker-end="url(#grey-arrow)"/>
+
+<!-- Step 1 -->
+<rect x="60" y="290" width="600" height="110" rx="18" fill="#eff6ff" stroke="#93b4f4" stroke-width="2"/>
+<text x="90" y="330" class="heading blue">1  Fit the base classifier</text>
+<text x="90" y="365" class="body">on the current labelled set L⁽ᵗ⁾ (initially L⁽⁰⁾ = L)</text>
+<path d="M660 345 H700 V475 H740" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#blue-arrow)"/>
+
+<!-- Step 2 -->
+<rect x="740" y="420" width="600" height="110" rx="18" fill="#f1f5f9" stroke="#bac5d5" stroke-width="2"/>
+<text x="770" y="460" class="heading">2  Predict the remaining U⁽ᵗ⁾</text>
+<text x="770" y="495" class="body">p̂ⱼ = maxᶜ P̂(y = c | xⱼ),   ŷⱼ = argmaxᶜ P̂(y = c | xⱼ)</text>
+<path d="M1040 530 V570" fill="none" stroke="#52647d" stroke-width="3" marker-end="url(#grey-arrow)"/>
+
+<!-- Step 3 -->
+<rect x="740" y="570" width="600" height="130" rx="18" fill="#fff7ed" stroke="#f4b368" stroke-width="2"/>
+<text x="770" y="610" class="heading orange">3  Select confident predictions</text>
+<text x="770" y="645" class="body">criterion = 'threshold':  p̂ⱼ ≥ τ  (default τ = 0.75)</text>
+<text x="770" y="677" class="body">criterion = 'k_best':  the k most confident</text>
+<path d="M740 635 H700 V675 H660" fill="none" stroke="#d97706" stroke-width="3" marker-end="url(#orange-arrow)"/>
+
+<!-- Step 4 -->
+<rect x="60" y="600" width="600" height="130" rx="18" fill="#fff7ed" stroke="#f4b368" stroke-width="2"/>
+<text x="90" y="640" class="heading orange">4  Add pseudo-labels</text>
+<text x="90" y="675" class="body">L⁽ᵗ⁺¹⁾ = L⁽ᵗ⁾ ∪ {(xⱼ, ŷⱼ) selected}</text>
+<text x="90" y="707" class="body">U⁽ᵗ⁺¹⁾ = U⁽ᵗ⁾ without the selected customers</text>
+
+<!-- Loop back -->
+<path d="M200 600 V405" fill="none" stroke="#2563eb" stroke-width="3" stroke-dasharray="10 7" marker-end="url(#blue-arrow)"/>
+<text x="215" y="510" class="small blue">repeat with t + 1</text>
+
+<!-- Stop -->
+<path d="M420 730 V775" fill="none" stroke="#52647d" stroke-width="3" marker-end="url(#grey-arrow)"/>
+<rect x="60" y="775" width="1280" height="105" rx="18" fill="#f1f5f9" stroke="#bac5d5" stroke-width="2"/>
+<text x="90" y="815" class="heading">Stop when no prediction is selected, U is empty or max_iter is reached (default 10)</text>
+<text x="90" y="850" class="body">The final classifier is the one fitted on the last labelled set; it can predict any new customer.</text>
+
+<text x="60" y="925" class="body muted">Pseudo-labels are never revised: an early confident error stays in L and can reinforce itself (confirmation bias).</text>
+</svg>

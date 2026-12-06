@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900" role="img" aria-labelledby="title desc">
+<title id="title">How graph-based label propagation works</title>
+<desc id="desc">Schematic in three panels. First, customers become nodes of a similarity graph with two labelled nodes, one non-buyer and one buyer, and grey unlabelled nodes. Second, label information flows along strong edges, so nearby nodes gradually take on the colour of the nearest labelled node. Third, every node has a class distribution. Label Propagation keeps the original labels fixed; Label Spreading allows them to change, controlled by alpha. The weak edge between the two groups carries little information, which reflects the cluster assumption.</desc>
+<defs>
+<marker id="grey-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#52647d"/></marker>
+</defs>
+<style>text {font-family:Arial,Helvetica,sans-serif;fill:#172b4d} .title {font-size:34px;font-weight:700} .heading {font-size:24px;font-weight:700} .body {font-size:20px} .small {font-size:17px} .blue {fill:#1d4ed8} .orange {fill:#9a4c00} .muted {fill:#52647d} .edge {stroke:#94a3b8;stroke-width:3} .weak {stroke:#cbd5e1;stroke-width:2;stroke-dasharray:6 6}</style>
+<rect width="1400" height="900" fill="white"/>
+
+<text x="60" y="65" class="title">How graph-based label propagation works</text>
+<text x="60" y="101" class="body muted">Schematic only: ten illustrative nodes, not customer data</text>
+
+<!-- Panel frames -->
+<rect x="40" y="135" width="420" height="470" rx="18" fill="#f8fafc" stroke="#bac5d5" stroke-width="2"/>
+<rect x="490" y="135" width="420" height="470" rx="18" fill="#f8fafc" stroke="#bac5d5" stroke-width="2"/>
+<rect x="940" y="135" width="420" height="470" rx="18" fill="#f8fafc" stroke="#bac5d5" stroke-width="2"/>
+<text x="250" y="175" class="heading" text-anchor="middle">1  Build the graph</text>
+<text x="700" y="175" class="heading" text-anchor="middle">2  Propagate</text>
+<text x="1150" y="175" class="heading" text-anchor="middle">3  Inferred labels</text>
+<path d="M462 370 H486" stroke="#52647d" stroke-width="3" marker-end="url(#grey-arrow)"/>
+<path d="M912 370 H936" stroke="#52647d" stroke-width="3" marker-end="url(#grey-arrow)"/>
+
+<!-- Panel 1 (offset x=0) -->
+<g transform="translate(40,135)">
+<line x1="90" y1="160" x2="140" y2="130" class="edge"/><line x1="90" y1="160" x2="120" y2="220" class="edge"/><line x1="90" y1="160" x2="70" y2="250" class="edge"/><line x1="140" y1="130" x2="170" y2="200" class="edge"/><line x1="120" y1="220" x2="170" y2="200" class="edge"/><line x1="120" y1="220" x2="70" y2="250" class="edge"/>
+<line x1="270" y1="230" x2="320" y2="190" class="edge"/><line x1="270" y1="230" x2="340" y2="270" class="edge"/><line x1="270" y1="230" x2="290" y2="300" class="edge"/><line x1="320" y1="190" x2="370" y2="230" class="edge"/><line x1="340" y1="270" x2="370" y2="230" class="edge"/><line x1="340" y1="270" x2="290" y2="300" class="edge"/>
+<line x1="170" y1="200" x2="270" y2="230" class="weak"/>
+<circle cx="90" cy="160" r="17" fill="#2563eb" stroke="#172b4d" stroke-width="3"/>
+<circle cx="140" cy="130" r="15" fill="white" stroke="#94a3b8" stroke-width="3"/><circle cx="120" cy="220" r="15" fill="white" stroke="#94a3b8" stroke-width="3"/><circle cx="70" cy="250" r="15" fill="white" stroke="#94a3b8" stroke-width="3"/><circle cx="170" cy="200" r="15" fill="white" stroke="#94a3b8" stroke-width="3"/>
+<circle cx="340" cy="270" r="17" fill="#d97706" stroke="#172b4d" stroke-width="3"/>
+<circle cx="270" cy="230" r="15" fill="white" stroke="#94a3b8" stroke-width="3"/><circle cx="320" cy="190" r="15" fill="white" stroke="#94a3b8" stroke-width="3"/><circle cx="290" cy="300" r="15" fill="white" stroke="#94a3b8" stroke-width="3"/><circle cx="370" cy="230" r="15" fill="white" stroke="#94a3b8" stroke-width="3"/>
+<text x="210" y="360" class="small" text-anchor="middle">Edge weight Wᵢⱼ = exp(−γ‖xᵢ − xⱼ‖²)</text>
+<text x="210" y="388" class="small" text-anchor="middle">or 1 for the k nearest neighbours</text>
+</g>
+
+<!-- Panel 2 (offset x=450) -->
+<g transform="translate(490,135)">
+<line x1="90" y1="160" x2="140" y2="130" class="edge"/><line x1="90" y1="160" x2="120" y2="220" class="edge"/><line x1="90" y1="160" x2="70" y2="250" class="edge"/><line x1="140" y1="130" x2="170" y2="200" class="edge"/><line x1="120" y1="220" x2="170" y2="200" class="edge"/><line x1="120" y1="220" x2="70" y2="250" class="edge"/>
+<line x1="270" y1="230" x2="320" y2="190" class="edge"/><line x1="270" y1="230" x2="340" y2="270" class="edge"/><line x1="270" y1="230" x2="290" y2="300" class="edge"/><line x1="320" y1="190" x2="370" y2="230" class="edge"/><line x1="340" y1="270" x2="370" y2="230" class="edge"/><line x1="340" y1="270" x2="290" y2="300" class="edge"/>
+<line x1="170" y1="200" x2="270" y2="230" class="weak"/>
+<circle cx="90" cy="160" r="17" fill="#2563eb" stroke="#172b4d" stroke-width="3"/>
+<circle cx="140" cy="130" r="15" fill="#93b4f4" stroke="#94a3b8" stroke-width="3"/><circle cx="120" cy="220" r="15" fill="#93b4f4" stroke="#94a3b8" stroke-width="3"/><circle cx="70" cy="250" r="15" fill="#93b4f4" stroke="#94a3b8" stroke-width="3"/><circle cx="170" cy="200" r="15" fill="#dbe6f7" stroke="#94a3b8" stroke-width="3"/>
+<circle cx="340" cy="270" r="17" fill="#d97706" stroke="#172b4d" stroke-width="3"/>
+<circle cx="270" cy="230" r="15" fill="#f9e0c4" stroke="#94a3b8" stroke-width="3"/><circle cx="320" cy="190" r="15" fill="#f4b368" stroke="#94a3b8" stroke-width="3"/><circle cx="290" cy="300" r="15" fill="#f4b368" stroke="#94a3b8" stroke-width="3"/><circle cx="370" cy="230" r="15" fill="#f4b368" stroke="#94a3b8" stroke-width="3"/>
+<text x="210" y="360" class="small" text-anchor="middle">Each node repeatedly averages its</text>
+<text x="210" y="388" class="small" text-anchor="middle">neighbours' label distributions</text>
+</g>
+
+<!-- Panel 3 (offset x=900) -->
+<g transform="translate(940,135)">
+<line x1="90" y1="160" x2="140" y2="130" class="edge"/><line x1="90" y1="160" x2="120" y2="220" class="edge"/><line x1="90" y1="160" x2="70" y2="250" class="edge"/><line x1="140" y1="130" x2="170" y2="200" class="edge"/><line x1="120" y1="220" x2="170" y2="200" class="edge"/><line x1="120" y1="220" x2="70" y2="250" class="edge"/>
+<line x1="270" y1="230" x2="320" y2="190" class="edge"/><line x1="270" y1="230" x2="340" y2="270" class="edge"/><line x1="270" y1="230" x2="290" y2="300" class="edge"/><line x1="320" y1="190" x2="370" y2="230" class="edge"/><line x1="340" y1="270" x2="370" y2="230" class="edge"/><line x1="340" y1="270" x2="290" y2="300" class="edge"/>
+<line x1="170" y1="200" x2="270" y2="230" class="weak"/>
+<circle cx="90" cy="160" r="17" fill="#2563eb" stroke="#172b4d" stroke-width="3"/>
+<circle cx="140" cy="130" r="15" fill="#2563eb" stroke="#94a3b8" stroke-width="3"/><circle cx="120" cy="220" r="15" fill="#2563eb" stroke="#94a3b8" stroke-width="3"/><circle cx="70" cy="250" r="15" fill="#2563eb" stroke="#94a3b8" stroke-width="3"/><circle cx="170" cy="200" r="15" fill="#2563eb" stroke="#94a3b8" stroke-width="3"/>
+<circle cx="340" cy="270" r="17" fill="#d97706" stroke="#172b4d" stroke-width="3"/>
+<circle cx="270" cy="230" r="15" fill="#d97706" stroke="#94a3b8" stroke-width="3"/><circle cx="320" cy="190" r="15" fill="#d97706" stroke="#94a3b8" stroke-width="3"/><circle cx="290" cy="300" r="15" fill="#d97706" stroke="#94a3b8" stroke-width="3"/><circle cx="370" cy="230" r="15" fill="#d97706" stroke="#94a3b8" stroke-width="3"/>
+<text x="210" y="360" class="small" text-anchor="middle">Predicted class = argmax of each</text>
+<text x="210" y="388" class="small" text-anchor="middle">node's label distribution</text>
+</g>
+
+<!-- Legend -->
+<circle cx="70" cy="650" r="14" fill="#2563eb" stroke="#172b4d" stroke-width="3"/><text x="95" y="657" class="body">Labelled non-buyer (Buy = 0)</text>
+<circle cx="450" cy="650" r="14" fill="#d97706" stroke="#172b4d" stroke-width="3"/><text x="475" y="657" class="body">Labelled buyer (Buy = 1)</text>
+<circle cx="790" cy="650" r="14" fill="white" stroke="#94a3b8" stroke-width="3"/><text x="815" y="657" class="body">Unlabelled (Buy = −1)</text>
+<line x1="1070" y1="650" x2="1120" y2="650" class="weak"/><text x="1135" y="657" class="body">Weak edge</text>
+
+<!-- Comparison -->
+<rect x="40" y="690" width="640" height="150" rx="18" fill="#eff6ff" stroke="#93b4f4" stroke-width="2"/>
+<text x="70" y="728" class="heading blue">Label Propagation</text>
+<text x="70" y="763" class="body">F ← D⁻¹W F, then reset labelled rows to Y</text>
+<text x="70" y="795" class="body">Hard clamping: original labels never change</text>
+<rect x="720" y="690" width="640" height="150" rx="18" fill="#fff7ed" stroke="#f4b368" stroke-width="2"/>
+<text x="750" y="728" class="heading orange">Label Spreading</text>
+<text x="750" y="763" class="body">F ← α D<tspan baseline-shift="super" font-size="14">−1/2</tspan> W D<tspan baseline-shift="super" font-size="14">−1/2</tspan> F + (1 − α) Y</text>
+<text x="750" y="795" class="body">Soft clamping: original labels can change</text>
+<text x="40" y="880" class="body muted">Labels cross the weak edge between the two dense groups only slightly: this is the cluster assumption at work.</text>
+</svg>
