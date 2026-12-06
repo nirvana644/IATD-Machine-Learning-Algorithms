@@ -476,6 +476,47 @@ Before applying your algorithm, remove 70\% of the labels from the 'buy' column.
 I selected \textbf{Self-training with a Random Forest} as the base classifier. I compared Label Propagation, Label Spreading and Self-training with five base classifiers. Each was evaluated with repeated stratified cross-validation over the 45 labelled training customers, with the 105 unlabelled customers added to every fitting fold and validation customers never used for fitting. After tuning, Self-training with a balanced Random Forest (depth 5, minimum leaf size 5, confidence threshold 0.7) achieved the highest mean ROC-AUC of the semi-supervised candidates (0.850) and the highest buyer recall (0.82). It also retains the interpretability of the Random Forest selected in Task 2.
 
 The three approaches differ in how they use the \texttt{Buy} label. \textbf{Supervised learning} (Task 2) learned the relationship between customer features and purchases from 150 fully labelled customers, and was evaluated against known outcomes. \textbf{Unsupervised learning} (Task 3) used no labels: K-Means grouped customers into six segments by age, income and spending, and was evaluated with internal measures such as the silhouette score. \textbf{Semi-supervised learning} sits between them. Like supervised learning, it predicts \texttt{Buy} and is evaluated with classification metrics; like unsupervised learning, it uses the structure of customers without labels. It assumes that similar customers buy similarly. Self-training applies this by repeatedly adding its most confident predictions for unlabelled customers as pseudo-labels and retraining. Because this benefit is not guaranteed, I compared the model with the same Random Forest trained only on the 45 labelled customers, using identical validation folds.
+
+Figures~\ref{fig:semi-training-feature-distributions}--\ref{fig:semi-final-holdout-evaluation} show the training distributions, baseline comparisons, tuned candidates and subsequent holdout evaluation. Holdout results were not used to select the semi-supervised model.
+
+\begin{landscape}
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=\linewidth,height=.78\textwidth,keepaspectratio]{images/semi_training_feature_distributions.png}
+\captionof{figure}{Training features for labelled (solid) and unlabelled (dashed) customers. Missing ages are excluded from the age-density plot; original masked purchase labels are not used.}
+\label{fig:semi-training-feature-distributions}
+\end{minipage}
+\end{center}
+\end{landscape}
+\begin{landscape}
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=\linewidth,height=.78\textwidth,keepaspectratio]{images/semi_supervised_baselines.png}
+\captionof{figure}{Supervised baselines before tuning, evaluated on the same 50 validation folds of nine labelled customers each. Panels compare matched preprocessing, labelled-only preprocessing and fully supervised references.}
+\label{fig:semi-supervised-baselines}
+\end{minipage}
+\end{center}
+\end{landscape}
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=\linewidth,height=.80\textheight,keepaspectratio]{images/semi_tuned_candidates.png}
+\captionof{figure}{Tuned semi-supervised candidates, limited-label baselines and fully supervised references on the same validation folds. LP denotes Label Propagation, LS Label Spreading and ST Self-training. Fold variability is not a confidence interval.}
+\label{fig:semi-tuned-candidates}
+\end{minipage}
+\end{center}
+\begin{landscape}
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=\linewidth,height=.78\textwidth,keepaspectratio]{images/semi_final_holdout_evaluation.png}
+\captionof{figure}{Final evaluation on 50 reserved customers: confusion matrices at the default decision rule and ROC curves for the frozen limited-label, Self-training and fully supervised Random Forests. This is post-selection evaluation.}
+\label{fig:semi-final-holdout-evaluation}
+\end{minipage}
+\end{center}
+\end{landscape}
 \end{response}
 
 \begin{question}{4.2}{p2t4q42}
@@ -487,6 +528,39 @@ On the 50 reserved customers, the Self-training Random Forest achieved a ROC-AUC
 Compared with Task 2, the supervised Random Forest trained on all 150 labels reached a ROC-AUC of 0.818 and 72\% accuracy on the same holdout. A tuned fully supervised forest in this task reached 0.805. With only 30\% of the labels, the semi-supervised model kept the same accuracy at the default threshold but ranked customers less well. The K-Means model from Task 3 cannot be compared numerically: its silhouette scores (0.425 on training customers, 0.373 on reserved customers) measure how well segments are separated, not how well purchases are predicted. It serves a different purpose: describing customer segments rather than predicting buyers.
 
 These conclusions are limited by the small holdout, on which one prediction changes accuracy by 2 percentage points; the holdout was also already used in Task 2. For this dataset, collecting more purchase labels appears more valuable than adding unlabelled customers.
+
+Figures~\ref{fig:semi-final-precision-confidence}--\ref{fig:semi-final-learning-comparison} provide the final ranking, confidence, pseudo-label and performance comparisons from the notebook.
+
+\begin{landscape}
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=\linewidth,height=.78\textwidth,keepaspectratio]{images/semi_final_precision_confidence.png}
+\captionof{figure}{Final holdout precision--recall curves and purchase-probability distributions. The buyer prevalence is 38\%; confidence distributions also reveal confidently incorrect predictions.}
+\label{fig:semi-final-precision-confidence}
+\end{minipage}
+\end{center}
+\end{landscape}
+\begin{landscape}
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=\linewidth,height=.78\textwidth,keepaspectratio]{images/semi_final_pseudo_labels.png}
+\captionof{figure}{Final Self-training pseudo-label coverage, correctness by iteration and prediction confidence. Masked ground-truth labels were used only after selection for this diagnostic analysis, not for tuning.}
+\label{fig:semi-final-pseudo-labels}
+\end{minipage}
+\end{center}
+\end{landscape}
+\begin{landscape}
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=\linewidth,height=.78\textwidth,keepaspectratio]{images/semi_final_learning_comparison.png}
+\captionof{figure}{Final comparison of the three Task 4 learning settings: cross-validation versus holdout ROC-AUC, and holdout classification metrics at the default decision rule. These compare label-availability settings, not clustering performance.}
+\label{fig:semi-final-learning-comparison}
+\end{minipage}
+\end{center}
+\end{landscape}
 \end{response}
 
 \begin{question}{4.3}{p2t4q43}
