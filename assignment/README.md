@@ -9,7 +9,7 @@ solutions are stored in this repository.
 
 ## LaTeX assessment template
 
-The folder now also includes `main.tex` and its compiled preview `main.pdf`.
+The folder now also includes `ML_Algorithms_Report_Alvaro_MG.tex` and its compiled preview `ML_Algorithms_Report_Alvaro_MG.pdf`.
 The original description above is retained for history; the template contains the
 assessment brief and empty responses, not worked solutions.
 
@@ -26,7 +26,7 @@ Part 2 Task 5's two responses have no word limit.
 Fill in the learner-details table and write inside each `response` environment.
 Keep question labels unique even where printed question numbers repeat.
 The template supports equations, tables, Python listings and figures. Put images
-beside `main.tex` or in a `figures/` directory. A commented figure example and
+beside `ML_Algorithms_Report_Alvaro_MG.tex` or in a `figures/` directory. A commented figure example and
 an optional in-file bibliography are included; no separate bibliography file or
 Biber run is required. Add real references before enabling the bibliography.
 
@@ -37,9 +37,9 @@ Run from this folder:
 
 ```sh
 mkdir -p /tmp/iatd-assessment-build
-xelatex -interaction=nonstopmode -halt-on-error -output-directory=/tmp/iatd-assessment-build main.tex
-xelatex -interaction=nonstopmode -halt-on-error -output-directory=/tmp/iatd-assessment-build main.tex
-cp /tmp/iatd-assessment-build/main.pdf main.pdf
+xelatex -interaction=nonstopmode -halt-on-error -output-directory=/tmp/iatd-assessment-build ML_Algorithms_Report_Alvaro_MG.tex
+xelatex -interaction=nonstopmode -halt-on-error -output-directory=/tmp/iatd-assessment-build ML_Algorithms_Report_Alvaro_MG.tex
+cp /tmp/iatd-assessment-build/ML_Algorithms_Report_Alvaro_MG.pdf ML_Algorithms_Report_Alvaro_MG.pdf
 ```
 
 Two runs refresh the contents and cross-references. Temporary compilation files

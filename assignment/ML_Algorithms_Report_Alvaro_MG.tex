@@ -21,6 +21,7 @@
 
 \usepackage{tikz}
 \usetikzlibrary{calc}
+\usepackage{pifont} % For the ticks
 
 \graphicspath{{figures/}{./}}
 \lstset{language=Python,basicstyle=\ttfamily\small,breaklines=true,frame=single,columns=fullflexible}
@@ -58,6 +59,15 @@
     \ifshowwordcount
         \textit{(each response should be between 200--300 words)}%
     \fi
+}
+
+\newcommand{\uncheckedbox}{$\square$}
+%\newcommand{\checkedbox}{\makebox[0pt][l]{\raisebox{0.1ex}{\ding{51}}}$\square$}
+\newcommand{\checkedbox}{%
+    \makebox[0pt][l]{%
+        \raisebox{0.1ex}{\textcolor{IATDPurple}{\ding{51}}}%
+    }%
+    $\square$%
 }
 
 \begin{document}
@@ -729,6 +739,7 @@ Baseline & A reference model used to judge whether a more complex procedure adds
 Buy & The purchase target: 0 means no purchase and 1 means purchase. A value of $-1$ is used only as a training-label mask, not as a third purchase class. \\
 Centroid / prototype & A representative point for a group. K-Means centroids are group means; SOM prototypes are learned weights and need not equal the means of assigned customers. \\
 Class imbalance & Unequal numbers of observations in the target classes. This dataset has more non-buyers than buyers. \\
+Clustering & An unsupervised learning technique that groups observations based on their similarities, without requiring predefined class labels. \\
 Confirmation bias & In self-training, the risk that incorrect pseudo-labels reinforce the classifier's existing errors. \\
 Confusion matrix & Counts of correct and incorrect predictions by actual and predicted class: TN, FP, FN and TP. \\
 Data leakage & Information from outside the intended fitting data influencing model development or preprocessing, potentially making evaluation too optimistic. \\
@@ -932,13 +943,13 @@ Use this checklist to confirm that you have completed all project tasks.
 \rowcolor{IATDPurple!10}
 Project Part and Title\par (where applicable) & Task \# and title & Learner checklist: Tasks completed? \\ \hline
 \endhead
-Part 1: Project Scoping and Data Exploration & Task 1: Project Scope & $\square$ \\ \hline
- & Task 2: Data Exploration & $\square$ \\ \hline
-Part 2: Implementation and Optimisation of Machine Learning Algorithms & Task 1: Training, Validation and Evaluation Approach & $\square$ \\ \hline
- & Task 2: Supervised Learning & $\square$ \\ \hline
- & Task 3: Unsupervised Learning & $\square$ \\ \hline
- & Task 4: Semi-supervised Learning & $\square$ \\ \hline
- & Task 5: Optimisation of Algorithms & $\square$ \\ \hline
+Part 1: Project Scoping and Data Exploration & Task 1: Project Scope & \checkedbox \\ \hline
+ & Task 2: Data Exploration & \checkedbox \\ \hline
+Part 2: Implementation and Optimisation of Machine Learning Algorithms & Task 1: Training, Validation and Evaluation Approach & \checkedbox \\ \hline
+ & Task 2: Supervised Learning & \checkedbox \\ \hline
+ & Task 3: Unsupervised Learning & \checkedbox \\ \hline
+ & Task 4: Semi-supervised Learning & \checkedbox \\ \hline
+ & Task 5: Optimisation of Algorithms & \checkedbox \\ \hline
 \end{longtable}
 \section{Quality guidelines}
 \subsection*{Project marking criteria}
@@ -963,9 +974,10 @@ This project will be graded as pass/fail based on the learner’s ability to dem
 
 This rubric has 2 sections:
 
-Project learning outcomes
-
-Project outcome and feedback.
+\begin{enumerate}
+	\item Project learning outcomes
+	\item Project outcome and feedback.
+\end{enumerate}
 
 \subsection*{Section 1 – Project learning outcomes}
 Learners must complete every task in full, demonstrate a correct or technically accurate answer, and meet the minimum quality standards expected of adult learners, as outlined in Table~\ref{tab:quality-guidelines} -- Quality guidelines.
@@ -977,13 +989,13 @@ Learners must complete every task in full, demonstrate a correct or technically 
 \rowcolor{IATDPurple!10}
 Learning outcome (LO) & Criteria description & Project Part & Task or question & Task correct & Quality standards met \\ \hline
 \endhead
-LO1 & Identifies an appropriate machine learning approach for the business problem, correctly classifies relevant learning types, and explains how machine learning can be applied to improve business outcomes. & Part 1 & Task 1: Project scope questions & $\square$ & $\square$ \\ \hline
-LO2 & Cleans, prepares and explores the dataset using appropriate preprocessing techniques, including managing data quality issues, encoding categorical data, scaling features where required, and presenting meaningful visualisations. & Part 1 & Task 2: Data exploration questions & $\square$ & $\square$ \\ \hline
-LO3 & Applies a structured training, validation and testing process, selects appropriate evaluation metrics, and correctly interprets model performance, including identifying overfitting and underfitting. & Part 2 & Task 1: Training, validation and evaluation approach question & $\square$ & $\square$ \\ \hline
-LO4 & Selects, implements and evaluates an appropriate supervised learning algorithm, applies suitable feature preparation or feature extraction techniques, and justifies modelling decisions using evidence from the dataset. & Part 2 & Task 2: Supervised learning questions & $\square$ & $\square$ \\ \hline
-LO5 & Selects, implements and evaluates an appropriate unsupervised learning algorithm, applies dimensionality reduction techniques where appropriate, and interprets clustering results in the context of customer segmentation. & Part 2 & Task 3: Unsupervised learning questions & $\square$ & $\square$ \\ \hline
-LO6 & Implements and evaluates a semi-supervised learning approach, differentiates semi-supervised and reinforcement learning approaches, and explains suitable real-world applications of reinforcement learning in relation to business problems. & Part 2 & Task 4: Semi-supervised learning questions & $\square$ & $\square$ \\ \hline
-LO7 & Applies model optimisation techniques, including identifying and tuning relevant hyperparameters, evaluating the impact of optimisation on performance, and following appropriate machine learning lifecycle practices. & Part 2 & Task 5: Optimisation questions & $\square$ & $\square$ \\ \hline
+LO1 & Identifies an appropriate machine learning approach for the business problem, correctly classifies relevant learning types, and explains how machine learning can be applied to improve business outcomes. & Part 1 & Task 1: Project scope questions & \uncheckedbox & \uncheckedbox \\ \hline
+LO2 & Cleans, prepares and explores the dataset using appropriate preprocessing techniques, including managing data quality issues, encoding categorical data, scaling features where required, and presenting meaningful visualisations. & Part 1 & Task 2: Data exploration questions & \uncheckedbox & \uncheckedbox \\ \hline
+LO3 & Applies a structured training, validation and testing process, selects appropriate evaluation metrics, and correctly interprets model performance, including identifying overfitting and underfitting. & Part 2 & Task 1: Training, validation and evaluation approach question & \uncheckedbox & \uncheckedbox \\ \hline
+LO4 & Selects, implements and evaluates an appropriate supervised learning algorithm, applies suitable feature preparation or feature extraction techniques, and justifies modelling decisions using evidence from the dataset. & Part 2 & Task 2: Supervised learning questions & \uncheckedbox & \uncheckedbox \\ \hline
+LO5 & Selects, implements and evaluates an appropriate unsupervised learning algorithm, applies dimensionality reduction techniques where appropriate, and interprets clustering results in the context of customer segmentation. & Part 2 & Task 3: Unsupervised learning questions & \uncheckedbox & \uncheckedbox \\ \hline
+LO6 & Implements and evaluates a semi-supervised learning approach, differentiates semi-supervised and reinforcement learning approaches, and explains suitable real-world applications of reinforcement learning in relation to business problems. & Part 2 & Task 4: Semi-supervised learning questions & \uncheckedbox & \uncheckedbox \\ \hline
+LO7 & Applies model optimisation techniques, including identifying and tuning relevant hyperparameters, evaluating the impact of optimisation on performance, and following appropriate machine learning lifecycle practices. & Part 2 & Task 5: Optimisation questions & \uncheckedbox & \uncheckedbox \\ \hline
 \end{longtable}
 \end{landscape}
 \normalsize
@@ -993,7 +1005,7 @@ LO7 & Applies model optimisation techniques, including identifying and tuning re
 \rowcolor{IATDPurple!10}
 Pass & Fail & Feedback \\ \hline
 \endhead
-$\square$ & $\square$ &  \\ \hline
+\uncheckedbox & \uncheckedbox &  \\ \hline
 \end{longtable}
 Note: Learners must pass ALL assessment types to pass the course.
 
