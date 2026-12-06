@@ -313,17 +313,19 @@ The earlier correlation matrix also helped identify associations. However, I avo
 2.1 Describe your approach: Describe your overall approach to training, validating and testing your models, including how you split your data and how you monitored for overfitting or underfitting.
 \end{question}
 \begin{response}
-I separated model development from evaluation using 150 training customers (75\%) and 50 reserved customers (25\%), with random seed 42 for reproducibility. For supervised learning, I stratified the split by Buy to preserve the approximate class balance. For clustering, I used a separate random split without stratifying by Buy, because purchase outcomes should not define the segmentation process.
+I used 150 training customers (75\%) and 50 reserved customers (25\%), with random seed 42. The supervised split was stratified by Buy. Clustering used a separate random split without Buy stratification, so purchase outcomes did not define segmentation.
 
-Within the supervised training set, I initially compared five classifiers using five-fold stratified cross-validation. I then repeated five-fold validation ten times to assess sensitivity to different partitions. Each fold used 120 customers for fitting and 30 for validation. Shortlisted models underwent hyperparameter tuning with five folds repeated five times, using ROC-AUC for selection and F1 as a complementary measure of buyer detection.
+For supervised learning, I compared five classifiers using five-fold stratified cross-validation, then repeated it ten times. Each fold used 120 customers for fitting and 30 for validation. Shortlisted models were tuned using five folds repeated five times, selecting by ROC-AUC and inspecting F1.
 
-Age imputation was fitted within each training fold. Scaling was also fitted within the pipeline where required; the final Random Forest did not require scaling. I compared validation performance and variability, and constrained model complexity through hyperparameter selection. These checks help investigate overfitting or underfitting, although validation scores alone cannot establish their cause.
+\textbf{For semi-supervised learning, I reused the supervised training/test split. Within the 150 training customers, I retained 30\% of the Buy labels (45 customers) using stratified random selection and masked the remaining 70\% (105 customers) with $-1$. All 50 test labels remained intact for evaluation.} Five-fold stratified validation, repeated ten times, split only the 45 labelled customers: each fitting fold combined 36 labelled and all 105 unlabelled customers, while nine labelled customers were reserved for validation and never used for fitting.
 
-For clustering, I compared separation scores across training subsamples and examined cluster sizes and coverage. After selecting six-cluster K-Means, I applied its training-fitted imputer, scaler and centres to the reserved customers without refitting.
+Age imputation and any required scaling were fitted within the corresponding fitting folds. I examined validation means and variability and tuned model complexity to investigate overfitting or underfitting; score differences alone cannot establish their cause.
 
-The evaluation has two limitations. Income reconstruction used full-dataset row order before splitting, allowing held-out feature information to influence training-row fills. Supervised test results were also inspected during development. Consequently, these results are not a fully isolated estimate of performance on new customers.
+For clustering, I compared internal separation scores across training subsamples and inspected group sizes and coverage. The selected K-Means pipeline assigned reserved customers using its training-fitted imputer, scaler and centres without refitting.
 
-Figure~\ref{fig:training-validation-testing} summarises the development and evaluation workflow for both completed learning approaches.
+Income reconstruction used full-dataset ordering before splitting, and supervised test results were inspected during development. These limitations prevent a fully isolated estimate of performance on new customers.
+
+Figures~\ref{fig:training-validation-testing} and~\ref{fig:semi-cross-validation} summarise these workflows.
 
 \begin{center}
 \begin{minipage}{\linewidth}
@@ -331,6 +333,15 @@ Figure~\ref{fig:training-validation-testing} summarises the development and eval
 \includegraphics[width=\linewidth,height=.85\textheight,keepaspectratio]{images/training_validation_testing.pdf}
 \captionof{figure}{Training, validation and testing workflow. Supervised cross-validation and internal clustering subsample evaluation serve different purposes.}
 \label{fig:training-validation-testing}
+\end{minipage}
+\end{center}
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=\linewidth,height=.85\textheight,keepaspectratio]{images/semi_cross_validation_design.pdf}
+\captionof{figure}{Semi-supervised label masking and cross-validation. Of 150 training customers, 45 retain their labels (30\%) and 105 have Buy masked as $-1$ (70\%). All 50 holdout labels remain intact for evaluation.}
+\label{fig:semi-cross-validation}
 \end{minipage}
 \end{center}
 \end{response}
