@@ -448,14 +448,20 @@ Before applying your algorithm, remove 70\% of the labels from the 'buy' column.
 4.1 Select algorithm and compare approaches: Which semi-supervised algorithm did you select? How does semi-supervised learning differ from the supervised and unsupervised approaches you used earlier?
 \end{question}
 \begin{response}
-% Write your response here. This section flows naturally across pages.
+I selected \textbf{Self-training with a Random Forest} as the base classifier. I compared Label Propagation, Label Spreading and Self-training with five base classifiers. Each was evaluated with repeated stratified cross-validation over the 45 labelled training customers, with the 105 unlabelled customers added to every fitting fold and validation customers never used for fitting. After tuning, Self-training with a balanced Random Forest (depth 5, minimum leaf size 5, confidence threshold 0.7) achieved the highest mean ROC-AUC of the semi-supervised candidates (0.850) and the highest buyer recall (0.82). It also retains the interpretability of the Random Forest selected in Task 2.
+
+The three approaches differ in how they use the \texttt{Buy} label. \textbf{Supervised learning} (Task 2) learned the relationship between customer features and purchases from 150 fully labelled customers, and was evaluated against known outcomes. \textbf{Unsupervised learning} (Task 3) used no labels: K-Means grouped customers into six segments by age, income and spending, and was evaluated with internal measures such as the silhouette score. \textbf{Semi-supervised learning} sits between them. Like supervised learning, it predicts \texttt{Buy} and is evaluated with classification metrics; like unsupervised learning, it uses the structure of customers without labels. It assumes that similar customers buy similarly. Self-training applies this by repeatedly adding its most confident predictions for unlabelled customers as pseudo-labels and retraining. Because this benefit is not guaranteed, I compared the model with the same Random Forest trained only on the 45 labelled customers, using identical validation folds.
 \end{response}
 
 \begin{question}{4.2}{p2t4q42}
 4.2 Evaluate model performance: Evaluate the performance of this model. How does it compare to your previous two models?
 \end{question}
 \begin{response}
-% Write your response here. This section flows naturally across pages.
+On the 50 reserved customers, the Self-training Random Forest achieved a ROC-AUC of 0.788, 72\% accuracy, 0.713 balanced accuracy, 0.62 precision and 0.68 recall, identifying 13 of the 19 buyers. The same Random Forest trained only on the 45 labelled customers made identical predictions, with a slightly lower ROC-AUC of 0.773. In cross-validation, the order was reversed (0.850 against 0.856). The unlabelled customers therefore provided \textbf{no measurable benefit}. Checked afterwards against the masked labels, the pseudo-labels were 83\% accurate, exactly as accurate as the supervised model's own predictions for those customers. Self-training mainly reinforced the existing decision boundary, which is plausible because buyers and non-buyers overlap heavily in this data.
+
+Compared with Task 2, the supervised Random Forest trained on all 150 labels reached a ROC-AUC of 0.818 and 72\% accuracy on the same holdout. A tuned fully supervised forest in this task reached 0.805. With only 30\% of the labels, the semi-supervised model kept the same accuracy at the default threshold but ranked customers less well. The K-Means model from Task 3 cannot be compared numerically: its silhouette scores (0.425 on training customers, 0.373 on reserved customers) measure how well segments are separated, not how well purchases are predicted. It serves a different purpose: describing customer segments rather than predicting buyers.
+
+These conclusions are limited by the small holdout, on which one prediction changes accuracy by 2 percentage points; the holdout was also already used in Task 2. For this dataset, collecting more purchase labels appears more valuable than adding unlabelled customers.
 \end{response}
 
 \begin{question}{4.3}{p2t4q43}
@@ -467,7 +473,11 @@ Before applying your algorithm, remove 70\% of the labels from the 'buy' column.
 \end{itemize}
 \end{question}
 \begin{response}
-% Write your response here. This section flows naturally across pages.
+\textbf{Reinforcement learning (RL)} learns \emph{how to act}. An agent interacts with an environment, takes actions and receives rewards that may arrive long after the decision that caused them. It learns a policy that maximises cumulative reward through trial and error, balancing \emph{exploration} of new actions against \emph{exploitation} of known good ones. \textbf{Semi-supervised learning}, as used in Task 4, learns \emph{what to predict}. It learns a fixed mapping from customer features to a known target (\texttt{Buy}) from a static dataset in which only some examples are labelled. Its predictions do not change the data it learns from, and each label states the correct answer. In RL, the reward only indicates how good an action was, not which action was best, and the agent's own actions determine which data it sees next.
+
+A real-world application of RL is \textbf{personalised offer selection in retail}, the "next best offer" and recommendation systems used by online retailers. Each time a customer visits, the system chooses which product or discount to show and is rewarded when the customer buys.
+
+RL is more suitable here because the task is a \textbf{sequence of decisions}, not a single prediction. Each offer changes what the customer does next, which data are collected and the customer's long-term value. For example, frequent discounts may raise immediate purchases but reduce later full-price sales. A semi-supervised classifier can estimate the probability of buying, as in Task 4, but it cannot choose between actions, learn from the outcomes of its own choices or trade short-term purchases against long-term revenue. RL does all three. It does, however, require records of actions and rewards, which this dataset does not contain, so it could not be applied to the current data.
 \end{response}
 
 \Needspace{9\baselineskip}
@@ -480,14 +490,58 @@ Return to your three algorithms. Identify and tune hyperparameters as required, 
 5.1 Identify tuned hyperparameters: For each of your three models, which hyperparameters did you tune?
 \end{question}
 \begin{response}
-% Write your response here. This section flows naturally across pages.
+I optimised hyperparameters within each task after the initial algorithm comparison, rather than in a separate final stage. Supervised and semi-supervised searches used cross-validation; the clustering search used internal training-subsample evaluation. The reserved customers were excluded from these searches.
+
+\begin{landscape}
+\begin{center}
+\begin{minipage}{\linewidth}
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.25}
+\captionof*{table}{\textbf{Hyperparameter searches and selected configurations}}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{.17\linewidth}>{\raggedright\arraybackslash}p{.23\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{.23\linewidth}}
+\toprule
+\rowcolor{IATDPurple!10}
+\textbf{Model} & \textbf{Search design} & \textbf{Hyperparameters tuned (values searched)} & \textbf{Selected configuration} \\
+\midrule
+\textbf{Supervised: Random Forest}\par Task 2
+& \texttt{GridSearchCV}; five-fold stratified CV repeated five times on 150 training customers.\par Metric: ROC-AUC.\par 128 combinations.
+& \texttt{n\_estimators}: 100, 300.\par \texttt{max\_depth}: None, 3, 5, 8.\par \texttt{min\_samples\_leaf}: 1, 3, 5, 10.\par \texttt{max\_features}: sqrt, None.\par Age imputer: median, iterative.
+& 300 trees;\par \texttt{max\_depth=5};\par \texttt{min\_samples\_leaf=1};\par \texttt{max\_features='sqrt'};\par median age imputation. \\
+\midrule
+\textbf{Unsupervised: K-Means}\par Task 3
+& \texttt{GridSearchCV} over five fixed 80\% training subsamples. Fit and score on the same subsample.\par Metric: mean silhouette.\par 20 combinations.
+& \texttt{n\_clusters}: 4, 5, 6, 7, 8.\par \texttt{init}: k-means++, random.\par Dimensionality reduction: none, two-component PCA.
+& Six clusters;\par k-means++ initialisation;\par no PCA.\par \texttt{n\_init=20} held fixed. \\
+\midrule
+\textbf{Semi-supervised: Self-training Random Forest}\par Task 4
+& Custom five-fold stratified CV repeated ten times over 45 labelled customers; 105 unlabelled customers added to each fitting fold.\par Metric: ROC-AUC.\par 32 combinations.
+& \texttt{threshold}: 0.7, 0.75, 0.8, 0.9.\par \texttt{max\_depth}: None, 5.\par \texttt{min\_samples\_leaf}: 1, 5.\par \texttt{class\_weight}: None, balanced.
+& \texttt{threshold=0.7};\par \texttt{max\_depth=5};\par \texttt{min\_samples\_leaf=5};\par \texttt{class\_weight='balanced'}.\par 100 trees held fixed. \\
+\bottomrule
+\end{tabularx}
+\par\medskip
+\footnotesize None means unrestricted depth, all features, or no class weighting, as appropriate to the parameter. Clustering subsample scores are internal evaluation, not held-out cross-validation. Supervised and semi-supervised validation customers are excluded from fitting.
+\end{minipage}
+\end{center}
+\end{landscape}
+
+\textbf{Other shortlisted algorithms.} In Task 2, I tuned Logistic Regression's regularisation and class weights, KNN's neighbour count and weighting, and MLP's hidden-layer size, regularisation and initial learning rate. In Task 3, I tuned Agglomerative linkage and cluster count, Spectral affinity and kernel/neighbour settings, and GMM component count, covariance type and regularisation. The separate SOM search covered map size, learning rate and neighbourhood width.
+
+In Task 4, I also tuned Label Propagation's \texttt{gamma}, Label Spreading's \texttt{gamma} and \texttt{alpha}, and Self-training with MLP and KNN. The limited-label supervised baselines used the same base-classifier grids so that gains from tuning alone were not attributed to unlabelled data.
 \end{response}
 
 \begin{question}{5.2}{p2t5q52}
 5.2 Describe performance improvement: How did tuning hyperparameters improve the performance of each model?
 \end{question}
 \begin{response}
-% Write your response here. This section flows naturally across pages.
+\begin{itemize}
+\item \textbf{Supervised Random Forest.} Tuning raised the cross-validated ROC-AUC from 0.868 $\pm$ 0.051 (default settings) to \textbf{0.885 $\pm$ 0.048}, with maximum tree depth 5 in the selected configuration. Because parameters were tuned jointly, this comparison does not isolate the effect of depth alone. The default and tuned scores used different numbers of repeats (10 and 5), so the +0.017 is descriptive. It is also optimistic, because the same folds were used to select the configuration: on the test customers, the tuned forest reached ROC-AUC 0.818 and 72\% accuracy. Tuning helped the other candidates by different amounts: KNN improved most (0.827 to 0.865), MLP moderately (0.865 to 0.878) and Logistic Regression barely (0.845 to 0.849).
+\item \textbf{Unsupervised K-Means.} Tuning did not materially increase separation. The spot check (six clusters) had a training silhouette of 0.426, and the best tuned configuration averaged 0.431 on the subsamples. These scores use different data and are not a paired improvement. Its main value was to \textbf{confirm the design choices}: six clusters gave the best separation across 4--8 groups, and two-component PCA reduced the silhouette to 0.335 despite retaining 76.3\% of the variance, so it was rejected. It also showed that K-Means and GMM were effectively tied (0.4310 and 0.4311), which supported choosing the simpler K-Means. The final model reached a silhouette of 0.425 on the training customers and 0.373 on the reserved customers.
+\item \textbf{Semi-supervised Self-training Random Forest.} Tuning raised the cross-validated ROC-AUC from 0.819 (default settings) to \textbf{0.850}. The most practical improvement came from \texttt{class\_weight='balanced'}, which counteracted the drift of pseudo-labels towards non-buyers and raised buyer recall from 0.650 to 0.822. However, tuning the equivalent supervised Random Forest on the same 45 labels improved it by a similar amount (0.821 to 0.856). The tuned semi-supervised model therefore did not outperform its tuned supervised equivalent, and on the holdout the two made identical predictions (ROC-AUC 0.788 against 0.773). Tuning the baselines as well was essential: without it, Self-training with KNN appeared to gain +0.038, but the gain disappeared once plain KNN was tuned.
+\end{itemize}
+
+\textbf{Overall,} tuning produced modest improvements for the supervised and semi-supervised models and mainly confirmed the unsupervised design. All tuned scores are optimistic, because they were selected on the same validation data, and with 150 training customers the differences between nearby configurations were usually smaller than the fold-to-fold variation.
 \end{response}
 
 
