@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="920" viewBox="0 0 1200 920" role="img" aria-labelledby="title desc">
+<title id="title">Classification and clustering measure different things</title>
+<desc id="desc">An illustrative confusion matrix compares predicted and actual purchase labels. A separate scatter diagram shows within-group compactness and between-group separation. Classification scores measure agreement with outcomes; internal clustering scores measure geometry without purchase labels. These examples are not experimental results.</desc>
+<defs><style>
+text{font-family:Arial,Helvetica,sans-serif;fill:#282336} .h{font-size:27px;font-weight:bold;fill:#441170}.b{font-size:22px}.s{font-size:19px}.num{font-size:31px;font-weight:bold}.muted{fill:#655c70}.label{font-size:21px;font-weight:bold}
+</style></defs>
+<rect width="1200" height="920" fill="white"/>
+<text x="40" y="48" font-size="32" font-weight="bold" fill="#441170">Different questions require different metrics</text>
+<text x="40" y="82" class="s muted">Conceptual illustrations only · Counts and point positions are not notebook results.</text>
+<rect x="30" y="110" width="555" height="680" rx="16" fill="#f8f4fc" stroke="#d6c9e2"/>
+<rect x="615" y="110" width="555" height="680" rx="16" fill="#f1f8f6" stroke="#a9ccc0"/>
+<text x="55" y="151" class="h">Supervised: purchase prediction</text>
+<text x="55" y="187" class="b">Do predictions match known outcomes?</text>
+<text x="55" y="220" class="s muted">Reference: actual Buy labels (0 or 1)</text>
+<text x="325" y="264" text-anchor="middle" class="label">Predicted outcome</text>
+<text x="245" y="299" text-anchor="middle" class="s">No buy (0)</text>
+<text x="410" y="299" text-anchor="middle" class="s">Buy (1)</text>
+<text x="78" y="406" text-anchor="middle" class="label" transform="rotate(-90 78 406)">Actual outcome</text>
+<text x="158" y="365" text-anchor="end" class="s">No buy</text>
+<text x="158" y="460" text-anchor="end" class="s">Buy</text>
+<rect x="175" y="315" width="150" height="92" rx="5" fill="#d4e9df"/>
+<rect x="335" y="315" width="150" height="92" rx="5" fill="#fae0ce"/>
+<rect x="175" y="417" width="150" height="92" rx="5" fill="#fae0ce"/>
+<rect x="335" y="417" width="150" height="92" rx="5" fill="#d4e9df"/>
+<text x="250" y="354" text-anchor="middle" class="num">6</text><text x="250" y="386" text-anchor="middle" class="s">True negatives</text>
+<text x="410" y="354" text-anchor="middle" class="num">2</text><text x="410" y="386" text-anchor="middle" class="s">False positives</text>
+<text x="250" y="456" text-anchor="middle" class="num">1</text><text x="250" y="488" text-anchor="middle" class="s">False negatives</text>
+<text x="410" y="456" text-anchor="middle" class="num">3</text><text x="410" y="488" text-anchor="middle" class="s">True positives</text>
+<text x="55" y="552" class="b">Accuracy = 9 / 12 = 75% correct</text>
+<text x="55" y="587" class="b">Precision = 3 / 5 · Recall = 3 / 4</text>
+<text x="55" y="622" class="b">F1 combines precision and recall.</text>
+<path d="M55 645 H560" stroke="#d6c9e2"/>
+<text x="55" y="679" class="label">ROC-AUC: ranking across thresholds</text>
+<text x="55" y="711" class="s">Uses prediction scores and actual labels;</text>
+<text x="55" y="740" class="s">a single confusion matrix is not enough.</text>
+<text x="640" y="151" class="h">Unsupervised: segmentation</text>
+<text x="640" y="187" class="b">Are groups compact and separated?</text>
+<text x="640" y="220" class="s muted">Reference: distances in the feature space</text>
+<path d="M685 492 V270 M685 492 H1110" fill="none" stroke="#898393" stroke-width="2"/>
+<text x="900" y="523" text-anchor="middle" class="s muted">Standardised feature 1</text>
+<ellipse cx="772" cy="420" rx="61" ry="43" fill="#e4d8f1" stroke="#79539f" stroke-dasharray="6 5"/>
+<ellipse cx="1010" cy="321" rx="65" ry="46" fill="#d3ebe3" stroke="#287b65" stroke-dasharray="6 5"/>
+<g fill="#704099"><circle cx="745" cy="405" r="7"/><circle cx="768" cy="395" r="7"/><circle cx="793" cy="411" r="7"/><circle cx="753" cy="435" r="7"/><circle cx="786" cy="440" r="7"/><circle cx="771" cy="420" r="7"/></g>
+<g fill="#287b65"><circle cx="982" cy="311" r="7"/><circle cx="1005" cy="295" r="7"/><circle cx="1034" cy="312" r="7"/><circle cx="990" cy="341" r="7"/><circle cx="1023" cy="343" r="7"/><circle cx="1011" cy="321" r="7"/></g>
+<path d="M825 400 L950 345" stroke="#685a7d" stroke-width="2" stroke-dasharray="5 5"/>
+<text x="850" y="278" class="s">Separation</text>
+<text x="704" y="362" class="s">Compactness</text>
+<path d="M765 369 L770 388" stroke="#685a7d" stroke-width="1.5"/>
+<text x="640" y="562" class="b">Silhouette: higher is better (−1 to 1).</text>
+<text x="640" y="597" class="b">Davies–Bouldin: lower is better.</text>
+<text x="640" y="632" class="s">Colours identify clusters, not purchase classes.</text>
+<path d="M640 654 H1145" stroke="#a9ccc0"/>
+<text x="640" y="688" class="label">No correct Buy label is required</text>
+<text x="640" y="720" class="s">These internal metrics assess group geometry;</text>
+<text x="640" y="749" class="s">they do not measure purchase prediction.</text>
+<rect x="30" y="813" width="1140" height="83" rx="13" fill="#441170"/>
+<text x="600" y="846" text-anchor="middle" font-size="25" font-weight="bold" fill="white" style="fill:white">A silhouette of 0.75 does not mean 75% accuracy.</text>
+<text x="600" y="877" text-anchor="middle" font-size="21" fill="white" style="fill:white">Compare models within the same task, using the same evaluation conditions.</text>
+</svg>

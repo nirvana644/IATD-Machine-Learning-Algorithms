@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1330" viewBox="0 0 1200 1330" role="img" aria-labelledby="title desc">
+<title id="title">Customer data: from CSV to prepared dataframe</title>
+<desc id="desc">Five steps summarise the cleaning in assignment.ipynb: read 200 rows and six columns with spaces treated as missing; preserve the raw dataframe; use CustomerID as the index and encode Male as zero and Female as one; reconstruct 20 missing incomes using the midpoint of surrounding observed incomes; retain 14 missing ages for later pipeline imputation. Income reconstruction uses full-dataset ordering before the train/test split.</desc>
+<defs>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="none" stroke="#76618c" stroke-width="1.5"/></marker>
+  <style>
+    text {font-family:Arial,Helvetica,sans-serif;fill:#242035}
+    .title {font-size:34px;font-weight:700;fill:#441170}
+    .sub {font-size:19px;fill:#655b72}
+    .heading {font-size:24px;font-weight:700;fill:#441170}
+    .body {font-size:21px}
+    .small {font-size:18px;fill:#655b72}
+    .num {font-size:22px;font-weight:700;fill:white;text-anchor:middle}
+    .flow {stroke:#76618c;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
+    .box {fill:#faf8fc;stroke:#d6c9e2;stroke-width:1.5}
+  </style>
+</defs>
+<rect width="1200" height="1330" fill="white"/>
+<rect x="50" y="48" width="7" height="70" rx="3" fill="#441170"/>
+<text x="76" y="77" class="title">From original CSV to prepared data</text>
+<text x="76" y="109" class="sub">Question 2.1 · Data cleaning and preparation</text>
+
+<rect x="90" y="150" width="1020" height="155" rx="15" class="box"/>
+<circle cx="125" cy="184" r="21" fill="#441170"/><text x="125" y="192" class="num">1</text>
+<text x="161" y="193" class="heading">Read the original CSV</text>
+<text x="125" y="232" class="body">200 customers × 6 columns · pd.read_csv(..., na_values=[" "])</text>
+<text x="125" y="265" class="body">Space-only entries become missing values: Age 14 · Annual Income 20.</text>
+<text x="125" y="289" class="small">Columns: CustomerID, Gender, Age, Annual Income (k$), Spending Score (1–100), Buy</text>
+<path d="M600 307 V337" class="flow"/>
+
+<rect x="90" y="345" width="1020" height="123" rx="15" class="box"/>
+<circle cx="125" cy="379" r="21" fill="#441170"/><text x="125" y="387" class="num">2</text>
+<text x="161" y="388" class="heading">Preserve the source data</text>
+<text x="125" y="426" class="body">Create clean_data_df as a copy of customers_raw_df.</text>
+<text x="125" y="452" class="small">Apply the following changes to the copy; retain the raw dataframe unchanged.</text>
+<path d="M600 470 V500" class="flow"/>
+
+<rect x="90" y="508" width="1020" height="145" rx="15" class="box"/>
+<circle cx="125" cy="542" r="21" fill="#441170"/><text x="125" y="550" class="num">3</text>
+<text x="161" y="551" class="heading">Set the identifier and encode gender</text>
+<text x="125" y="590" class="body">CustomerID → dataframe index (excluded from predictor columns).</text>
+<text x="125" y="626" class="body">Gender → binary numeric values: Male = 0 · Female = 1.</text>
+<path d="M600 655 V685" class="flow"/>
+
+<rect x="90" y="693" width="1020" height="193" rx="15" class="box"/>
+<circle cx="125" cy="727" r="21" fill="#441170"/><text x="125" y="735" class="num">4</text>
+<text x="161" y="736" class="heading">Reconstruct 20 missing annual incomes</text>
+<text x="125" y="775" class="body">Verify that observed incomes increase with the existing row order.</text>
+<text x="125" y="809" class="body">Fill each gap with (previous observed income + next observed income) / 2.</text>
+<text x="125" y="841" class="small">Neighbours come from original observations; at an edge, use the available neighbour.</text>
+<text x="125" y="868" class="small">Keep observed incomes unchanged and retain income in k$; no log transform is applied.</text>
+<path d="M600 888 V918" class="flow"/>
+
+<rect x="90" y="926" width="1020" height="143" rx="15" fill="#f0f7f5" stroke="#87b6a8" stroke-width="1.5"/>
+<circle cx="125" cy="960" r="21" fill="#286b59"/><text x="125" y="968" class="num">5</text>
+<text x="161" y="969" class="heading">Shared prepared dataframe: clean_data_df</text>
+<text x="125" y="1008" class="body">200 rows × 5 columns, plus CustomerID as the index. All rows retained.</text>
+<text x="125" y="1042" class="body">Income: 0 missing · Age: 14 still missing · Spending Score and Buy unchanged.</text>
+
+<rect x="90" y="1093" width="1020" height="80" rx="12" fill="#f4f2f7"/>
+<text x="113" y="1124" font-size="20" font-weight="700" fill="#441170">Later, in the modelling pipelines</text>
+<text x="113" y="1154" class="small">Impute missing ages after splitting; apply scaling where required by the model.</text>
+
+<rect x="90" y="1193" width="1020" height="88" rx="12" fill="#fff8e9" stroke="#dfb85a"/>
+<text x="113" y="1224" font-size="20" font-weight="700">Methodological limitation</text>
+<text x="113" y="1253" class="small">Income reconstruction uses full-dataset row order before splitting, so held-out incomes</text>
+<text x="113" y="1276" class="small">can influence training-row fills. This is specific to this dataset and limits generalisation.</text>
+<text x="90" y="1310" font-size="15" fill="#655b72">Source: assignment.ipynb · Part 1, Task 2 · Counts checked against the original CSV</text>
+</svg>

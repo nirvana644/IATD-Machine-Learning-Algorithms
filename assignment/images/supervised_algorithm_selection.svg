@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="940" viewBox="0 0 1400 940" role="img" aria-labelledby="title desc">
+<title id="title">Supervised algorithms: comparison, tuning and final selection</title>
+<desc id="desc">Five classifiers were compared: Logistic Regression, Decision Tree, Random Forest, K-Nearest Neighbours and MLP. Four were shortlisted for tuning, excluding the single Decision Tree. Random Forest was selected with 300 trees and maximum depth five. Tuned cross-validation ROC-AUC values were 0.885 for Random Forest, 0.878 for MLP, 0.865 for KNN and 0.849 for Logistic Regression.</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#172b45}.h{font-size:27px;font-weight:bold}.b{font-size:23px}.s{font-size:20px;fill:#637083}.bold{font-weight:bold}</style>
+<rect width="1400" height="940" fill="white"/>
+<text x="50" y="60" font-size="35" font-weight="bold">Supervised algorithms: from candidates to final model</text>
+<text x="50" y="98" class="s">Purchase prediction · all five candidates compared on the same training partitions</text>
+<rect x="50" y="130" width="1300" height="76" rx="12" fill="#f2eafd"/>
+<text x="75" y="162" class="b bold">Five candidates → four tuned models → one selected Random Forest</text>
+<text x="75" y="190" class="s">Selection uses training-set cross-validation; test scores are reported separately in question 2.2.</text>
+<text x="70" y="251" class="s bold">CANDIDATE / FAMILY</text>
+<text x="655" y="251" class="s bold">SPOT CHECK</text>
+<text x="865" y="251" class="s bold">TUNED</text>
+<text x="1060" y="251" class="s bold">TUNED ROC-AUC</text>
+<rect x="50" y="273" width="1300" height="82" rx="10" fill="#f5f7fa"/>
+<text x="70" y="306" class="b bold">Logistic Regression</text><text x="70" y="335" class="s">Linear model for the log-odds of purchase</text>
+<text x="655" y="320" class="b">Included</text><text x="865" y="320" class="b">Yes</text><text x="1060" y="320" class="b">0.849 ± 0.050</text>
+<rect x="50" y="367" width="1300" height="82" rx="10" fill="#f1f3f5"/>
+<text x="70" y="400" class="b bold">Decision Tree</text><text x="70" y="429" class="s">Single tree of decision rules</text>
+<text x="655" y="414" class="b">Included</text><text x="865" y="414" class="b">No</text><text x="1060" y="414" class="s">Not shortlisted</text>
+<rect x="50" y="461" width="1300" height="82" rx="10" fill="#e8f5ed" stroke="#21824b" stroke-width="2"/>
+<text x="70" y="494" class="b bold" style="fill:#175e37">Random Forest · SELECTED</text><text x="70" y="523" class="s">Ensemble of decision trees</text>
+<text x="655" y="508" class="b">Included</text><text x="865" y="508" class="b">Yes</text><text x="1060" y="508" class="b bold">0.885 ± 0.048</text>
+<rect x="50" y="555" width="1300" height="82" rx="10" fill="#f5f7fa"/>
+<text x="70" y="588" class="b bold">K-Nearest Neighbours</text><text x="70" y="617" class="s">Predict from similar training customers</text>
+<text x="655" y="602" class="b">Included</text><text x="865" y="602" class="b">Yes</text><text x="1060" y="602" class="b">0.865 ± 0.068</text>
+<rect x="50" y="649" width="1300" height="82" rx="10" fill="#f2eafd"/>
+<text x="70" y="682" class="b bold">Multi-Layer Perceptron (MLP)</text><text x="70" y="711" class="s">Neural network · extension beyond course scope</text>
+<text x="655" y="696" class="b">Included</text><text x="865" y="696" class="b">Yes</text><text x="1060" y="696" class="b">0.878 ± 0.063</text>
+<rect x="50" y="755" width="1300" height="92" rx="12" fill="#e8f5ed"/>
+<text x="75" y="791" class="h" style="fill:#175e37">Final pipeline: median age imputation → Random Forest</text>
+<text x="75" y="825" class="b">300 trees · maximum depth 5 · square-root feature sampling · no scaling</text>
+<text x="50" y="882" class="s">Tuned scores: mean ± fold standard deviation over 5 folds × 5 repeats. Differences do not prove superiority.</text>
+<text x="50" y="915" class="s">Income was reconstructed before splitting; the reported scores inherit this preprocessing limitation.</text>
+</svg>

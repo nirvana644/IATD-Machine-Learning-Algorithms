@@ -81,6 +81,12 @@ Pass mark & Learner must pass every task \\ \hline
 Number of attempts & 2 attempts allowed \\ \hline
 \end{longtable}
 \end{titlepage}\tableofcontents\clearpage
+\section*{AI usage}
+\addcontentsline{toc}{section}{AI usage}
+\begin{tcolorbox}[enhanced,breakable,colback=yellow!10,colframe=orange!80!black,title={AI usage acknowledgement},fonttitle=\sffamily\bfseries]
+I acknowledge that I used Codex and Claude Code for assistance with this assignment. I take responsibility for the content of my submission.
+\end{tcolorbox}
+
 \section*{Project overview}
 \addcontentsline{toc}{section}{Project overview}
 Table 4 – Project overview
@@ -138,21 +144,57 @@ Answer the following to scope out your project:
 1.1 Identify the business problem: What business problem are you trying to solve, and why is it suited to a machine learning approach?
 \end{question}
 \begin{response}
-% Write your response here. This section flows naturally across pages.
+The business problem is how a retailer can better understand its customers and make more informed marketing decisions, including when purchase labels are available for only some customers. Applying the same marketing approach to everyone may overlook differences in customer characteristics and spending patterns. This project therefore explores customer segmentation and purchase prediction as complementary ways to support more relevant marketing.
+
+The dataset contains age, gender, annual income, spending score and a binary purchase indicator, Buy. Three machine learning approaches address different aspects of the problem. \textbf{Supervised learning} uses known purchase outcomes to predict whether a customer will buy. \textbf{Unsupervised learning} identifies groups with similar characteristics without using purchase outcomes to define those groups. \textbf{Semi-supervised learning} will investigate whether combining a smaller labelled subset with unlabelled customers can support purchase prediction when labels are limited.
+
+Although the supplied dataset is fully labelled, I will simulate limited label availability by masking 70\% of the training labels, while preserving the test labels for evaluation. This represents an experimental scenario rather than a claim that the original dataset lacks purchase records.
+
+Machine learning is suitable because it can examine several customer characteristics together, identify patterns and apply consistent predictions or group assignments to new customers. However, with only 200 observations and missing-value treatment, this project remains an exploratory proof of concept. Any claimed improvement in marketing effectiveness would require additional representative data and business validation.
+
+Figure~\ref{fig:business-approaches} summarises the business problem and the three complementary approaches.
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=\linewidth]{images/business_problem_approaches.pdf}
+\captionof{figure}{The retail business problem and the three machine learning approaches explored in this project.}
+\label{fig:business-approaches}
+\end{minipage}
+\end{center}
 \end{response}
 
 \begin{question}{1.2}{p1t1q12}
 1.2 Identify data types and approach: What kind of data have you been provided, and what type(s) of machine learning does it call for?
 \end{question}
 \begin{response}
-% Write your response here. This section flows naturally across pages.
+I have been provided with a \textbf{structured, tabular dataset containing 200 customer observations and six columns}: CustomerID, Gender, Age, Annual Income, Spending Score and Buy. Age, annual income and spending score are numerical features. Gender is categorical, while Buy is a binary categorical variable encoded as 0 or 1. CustomerID is an identifier rather than a meaningful predictor and is therefore excluded from the modelling features. Age and annual income contain missing values that require treatment before modelling.
+
+The dataset supports three machine learning approaches:
+
+\begin{itemize}
+\item \textbf{Supervised learning:} Buy provides a known target, making purchase prediction a binary classification problem. Models can learn associations between customer characteristics and purchase outcomes, then predict outcomes for other customers.
+\item \textbf{Unsupervised learning:} Clustering can identify customer segments using similarities in their characteristics. Buy is excluded from the clustering inputs so that segments are discovered independently of purchase outcomes.
+\item \textbf{Semi-supervised learning:} Although the dataset is fully labelled, I will simulate limited label availability by masking 70\% of the training labels. This allows an algorithm to learn from both labelled and unlabelled customers, while retaining the test labels for evaluation.
+
+\end{itemize}
+
+The small sample size makes this dataset suitable for an exploratory comparison, but limits the reliability and generalisability of the findings. It calls for careful preprocessing, appropriately constrained models and evaluation that separates model selection from final testing. The resulting patterns should be treated as evidence about this sample rather than assumed to represent a wider customer population.
 \end{response}
 
 \begin{question}{1.3}{p1t1q13}
 1.3 Assess the improvement over current methods: How will machine learning improve on the way this problem is currently being addressed?
 \end{question}
 \begin{response}
-% Write your response here. This section flows naturally across pages.
+The assessment does not describe the organisation's existing marketing process, so I treat broad campaigns and simple customer grouping as possible baselines rather than established facts. Compared with these approaches, machine learning could support more consistent decisions that account for several customer characteristics together.
+
+\textbf{Supervised learning} uses historical purchase outcomes to estimate whether another customer will buy. This could help prioritise marketing activity towards customers with a higher predicted likelihood of purchasing. The notebook compares classifiers against a majority-class baseline, providing a more meaningful assessment than reporting accuracy alone. However, predictive performance does not directly establish increased sales or reduced campaign costs.
+
+\textbf{Unsupervised learning} provides a complementary improvement by identifying groups with similar ages, incomes and spending scores without using purchase outcomes to define them. These segments could help the organisation describe its customer base and develop differentiated campaigns. Their practical value would still require business interpretation and testing.
+
+\textbf{Semi-supervised learning} investigates whether unlabelled observations can improve purchase prediction when only some training labels are available. This could be useful when obtaining reliable outcomes is difficult, but improvement must be demonstrated against a classifier trained on the same available labels.
+
+Overall, the project provides an exploratory basis for more targeted marketing. Its small sample and full-dataset income reconstruction limit generalisation. Confirming business benefits would require representative new data and controlled campaign evaluation.
 \end{response}
 
 \Needspace{9\baselineskip}
@@ -165,21 +207,88 @@ Familiarise yourself with the tools you will use - Jupyter Notebook, and Microso
 2.1 Describe data cleaning:  Describe how you cleaned and prepared the data for use.
 \end{question}
 \begin{response}
-% Write your response here. This section flows naturally across pages.
+I inspected the original CSV and loaded its 200 customer records using \texttt{pd.read\_csv} with \texttt{na\_values=[" "]}, so that space-only entries were recognised as missing values. The dataset contained 14 missing ages and 20 missing annual incomes. I checked the numerical ranges: age was 18--70 years, income was 15--137 thousand dollars, spending score was 1--99, and Buy was binary.
+
+I preserved the original dataframe and made a separate working copy, \texttt{clean\_data\_df}. I set CustomerID as the index, excluding this identifier from the predictor columns, and encoded Gender as Male = 0 and Female = 1. These changes retained all 200 customer records.
+
+Observed annual incomes increased with row order, suggesting that the supplied data had been sorted by income. I reconstructed each missing income using the midpoint of the nearest observed incomes before and after its gap. Both neighbours came from the original observations; an edge gap would use the single available neighbour. Assertions verified that observed incomes, other columns and the raw dataframe remained unchanged.
+
+I left the 14 missing ages for later imputation within the modelling pipelines. Income remained in its original units; the exploratory log transformation was not adopted. Figure~\ref{fig:data-transformations} summarises these steps.
+
+A limitation is that income reconstruction used the full dataset before splitting. Held-out incomes could therefore influence training-row fills, and this reconstruction may not be available for new customers.
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=.92\linewidth,height=.78\textheight,keepaspectratio]{images/data_transformations.pdf}
+\captionof{figure}{Transformations applied to the original customer CSV.}
+\label{fig:data-transformations}
+\end{minipage}
+\end{center}
 \end{response}
 
 \begin{question}{2.2}{p1t2q22}
 2.2 Identify evaluation metrics: What evaluation metrics have you used and why?
 \end{question}
 \begin{response}
-% Write your response here. This section flows naturally across pages.
+I used different evaluation metrics for purchase prediction and customer segmentation because these tasks have different objectives. Classification compares predictions with known purchase outcomes, whereas clustering evaluates the structure of groups without treating Buy as a target.
+
+For supervised purchase prediction, ROC-AUC was the main hyperparameter-selection metric. It measures how well a model ranks buyers above non-buyers across decision thresholds, avoiding dependence on a single classification threshold. I also examined F1, which combines precision and recall for buyers. Precision indicates how many predicted buyers actually purchased, while recall indicates how many actual buyers were identified. These measures help distinguish unnecessary targeting from missed purchasing opportunities.
+
+Accuracy summarises overall correctness, but the greater number of non-buyers makes it insufficient alone. I therefore considered the majority-class baseline, balanced accuracy and the confusion matrix alongside the other classification metrics. Cross-validation means and variability helped assess sensitivity to the training-data split.
+
+For clustering, silhouette was the primary comparison metric: higher values indicate customers are relatively close to their own group and separated from other groups. The Davies--Bouldin index complemented this assessment, with lower values indicating more compact, separated clusters. I also inspected cluster sizes, coverage and negative silhouettes to identify small groups, excluded observations or questionable assignments.
+
+These metrics support model comparison within each task. Classification and clustering scores are not directly comparable, as illustrated in Figure~\ref{fig:metrics-comparison}, and none independently demonstrates improved marketing outcomes.
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=\linewidth]{images/metrics_comparison.pdf}
+\captionof{figure}{Different evaluation objectives: agreement with known outcomes versus the geometry of discovered groups. Illustrative examples, not experimental results.}
+\label{fig:metrics-comparison}
+\end{minipage}
+\end{center}
 \end{response}
 
 \begin{question}{2.3}{p1t2q23}
 2.3 Provide data visualisations: Provide at least two data visualisations from your exploration and explain what each one shows.
 \end{question}
 \begin{response}
-% Write your response here. This section flows naturally across pages.
+I used exploratory plots to examine class balance, relationships between features and the effect of a possible transformation. The plots describe this sample; they do not establish causation or guarantee that a modelling choice will improve predictions.
+
+\textbf{Purchase distribution.} The count plot in Figure~\ref{fig:purchase-distribution} shows more non-buyers (Buy = 0) than buyers (Buy = 1). This imbalance matters because a classifier can favour the majority class while achieving apparently reasonable accuracy. It therefore supports evaluating buyer detection as well as overall correctness.
+
+\textbf{Age and spending score.} Figure~\ref{fig:age-spending} plots observed ages against spending scores. Rows with missing age are excluded from this visualisation so that imputation does not introduce artificial patterns. The scatter shows considerable variation and does not establish a simple, conclusive relationship suitable for directly reconstructing age. I therefore compare imputation methods later in the modelling process rather than filling age from a visual trend.
+
+\textbf{Income distributions.} Figure~\ref{fig:income-distributions} compares income in its original units with log-income. Logging compresses differences between high incomes and changes the distribution's shape. This could affect distance-based or linear models, but a more symmetric distribution alone does not demonstrate improved prediction. I retained the original income units for interpretability; adopting the transformation would require evidence from training-set cross-validation.
+
+The earlier correlation matrix also helped identify associations. However, I avoided using Buy to impute predictor values, because the purchase outcome would not be available when preparing new customers for prediction.
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=.65\linewidth]{images/purchase_distribution.png}
+\captionof{figure}{Distribution of the binary purchase outcome in the notebook.}
+\label{fig:purchase-distribution}
+\end{minipage}
+\end{center}
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=.82\linewidth]{images/age_spending.png}
+\captionof{figure}{Age and spending score using observed values only.}
+\label{fig:age-spending}
+\end{minipage}
+\end{center}
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=\linewidth]{images/income_distributions.png}
+\captionof{figure}{Original and log-transformed annual income, explored in the notebook.}
+\label{fig:income-distributions}
+\end{minipage}
+\end{center}
 \end{response}
 
 \section{Part 2: Implementation and Optimisation of Machine Learning Algorithms}
@@ -191,7 +300,26 @@ Familiarise yourself with the tools you will use - Jupyter Notebook, and Microso
 2.1 Describe your approach: Describe your overall approach to training, validating and testing your models, including how you split your data and how you monitored for overfitting or underfitting.
 \end{question}
 \begin{response}
-% Write your response here. This section flows naturally across pages.
+I separated model development from evaluation using 150 training customers (75\%) and 50 reserved customers (25\%), with random seed 42 for reproducibility. For supervised learning, I stratified the split by Buy to preserve the approximate class balance. For clustering, I used a separate random split without stratifying by Buy, because purchase outcomes should not define the segmentation process.
+
+Within the supervised training set, I initially compared five classifiers using five-fold stratified cross-validation. I then repeated five-fold validation ten times to assess sensitivity to different partitions. Each fold used 120 customers for fitting and 30 for validation. Shortlisted models underwent hyperparameter tuning with five folds repeated five times, using ROC-AUC for selection and F1 as a complementary measure of buyer detection.
+
+Age imputation was fitted within each training fold. Scaling was also fitted within the pipeline where required; the final Random Forest did not require scaling. I compared validation performance and variability, and constrained model complexity through hyperparameter selection. These checks help investigate overfitting or underfitting, although validation scores alone cannot establish their cause.
+
+For clustering, I compared separation scores across training subsamples and examined cluster sizes and coverage. After selecting six-cluster K-Means, I applied its training-fitted imputer, scaler and centres to the reserved customers without refitting.
+
+The evaluation has two limitations. Income reconstruction used full-dataset row order before splitting, allowing held-out feature information to influence training-row fills. Supervised test results were also inspected during development. Consequently, these results are not a fully isolated estimate of performance on new customers.
+
+Figure~\ref{fig:training-validation-testing} summarises the development and evaluation workflow for both completed learning approaches.
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=\linewidth,height=.85\textheight,keepaspectratio]{images/training_validation_testing.pdf}
+\captionof{figure}{Training, validation and testing workflow. Supervised cross-validation and internal clustering subsample evaluation serve different purposes.}
+\label{fig:training-validation-testing}
+\end{minipage}
+\end{center}
 \end{response}
 
 \Needspace{9\baselineskip}
@@ -204,14 +332,54 @@ Select a supervised algorithm to perform customer segmentation on the dataset pr
 2.1 Select algorithm and techniques: Which supervised algorithm did you select, and what feature extraction techniques did you apply? Justify your choices.
 \end{question}
 \begin{response}
-% Write your response here. This section flows naturally across pages.
+I selected Random Forest to predict the binary purchase outcome, Buy. I compared it with Logistic Regression, Decision Tree, K-Nearest Neighbours and a small Multi-Layer Perceptron. The repeated cross-validation spot check favoured Random Forest, and subsequent tuning gave it the highest mean ROC-AUC among the shortlisted models: 0.885, with a fold standard deviation of 0.048. MLP was close at 0.878, so these results do not establish statistical superiority.
+
+The selected forest used 300 trees, maximum depth 5, square-root feature sampling and a minimum leaf size of one. Combining trees allows the model to capture nonlinear associations and interactions between customer characteristics, while limiting tree depth constrains complexity. Individual trees and feature-importance analyses provide explanatory tools, although they do not make the entire ensemble as transparent as Logistic Regression.
+
+I used Gender, Age, Annual Income and Spending Score as predictors. CustomerID was retained only as an index, and Buy was separated as the target. Gender was encoded as Male = 0 and Female = 1. Missing incomes had already been reconstructed from surrounding observed incomes in the supplied row order.
+
+The tuning process compared median and iterative imputation for the remaining missing ages; Random Forest selected median imputation. This imputer was fitted inside each cross-validation fold. Scaling was omitted from the final forest pipeline because tree splits do not require standardised inputs. I retained the original predictor features rather than deriving principal components or applying the exploratory income log transformation.
+
+The full-dataset income reconstruction remains a limitation: validation and test incomes could influence training-row fills before model fitting.
+
+
+Figure~\ref{fig:supervised-selection} illustrates the analysis described above.
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=\linewidth]{images/supervised_algorithm_selection.pdf}
+\captionof{figure}{Supervised candidates, tuning shortlist and final Random Forest selection. Scores are training-set cross-validation summaries.}
+\label{fig:supervised-selection}
+\end{minipage}
+\end{center}
 \end{response}
 
 \begin{question}{2.2}{p2t2q22}
 2.2 Evaluate model performance: Evaluate the performance of this model using appropriate metrics (e.g. accuracy, precision, recall).
 \end{question}
 \begin{response}
-% Write your response here. This section flows naturally across pages.
+The selected Random Forest pipeline was refitted on all 150 training customers and evaluated on 50 test customers, treating Buy = 1 as the positive class. It achieved 72.0\% accuracy, correctly classifying 36 customers. This exceeded the majority-class baseline of 62.0\% by ten percentage points.
+
+Precision was 63.2\%: 12 of the 19 customers predicted to buy actually purchased. Recall was also 63.2\%: the model identified 12 of the 19 actual buyers. F1 was 0.632, summarising the balance between these measures. Balanced accuracy was 70.3\%, giving equal weight to recall for buyers and non-buyers. ROC-AUC was 0.818, indicating the model's ability to rank buyers above non-buyers across decision thresholds rather than the percentage classified correctly.
+
+The confusion matrix contained 24 true negatives, 12 true positives, seven false positives and seven false negatives. In marketing terms, false positives could waste campaign resources, while false negatives could represent missed opportunities. Although the majority baseline identified no buyers, the forest still missed seven of the nineteen buyers.
+
+Test ROC-AUC was below the tuned cross-validation mean of approximately 0.885. Sampling variation and optimism from model selection could contribute; a single small test split cannot establish the cause. One changed prediction alters accuracy by two percentage points, so the estimates remain uncertain.
+
+Income reconstruction used full-dataset ordering before splitting, and test results were inspected during development. The scores therefore describe this reconstructed sample rather than a fully isolated evaluation for new customers. No business acceptance threshold was specified, so the results do not establish deployment readiness.
+
+
+Figure~\ref{fig:supervised-final-results} illustrates the final evaluation. Appendix~\ref{app:forest-tree} shows one tree from the fitted forest.
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=\linewidth]{images/supervised_final_results.png}
+\captionof{figure}{Final Random Forest confusion matrix and ROC curve for 50 test customers, extracted from the completed assignment notebook.}
+\label{fig:supervised-final-results}
+\end{minipage}
+\end{center}
 \end{response}
 
 \Needspace{9\baselineskip}
@@ -224,14 +392,50 @@ Select an appropriate unsupervised algorithm for customer segmentation. Train, v
 3.1 Select algorithm and techniques: Which unsupervised algorithm did you select, and did you apply any dimensionality reduction techniques? Justify your choices.
 \end{question}
 \begin{response}
-% Write your response here. This section flows naturally across pages.
+I selected \textbf{K-Means clustering with six clusters} to segment customers using age, annual income and spending score. CustomerID and Buy were excluded so that the groups reflected customer characteristics rather than identifiers or purchase outcomes. Missing ages were filled using median imputation, and features were standardised to prevent their different scales from dominating the distance calculations.
+
+The selection followed an initial review of 11 algorithm families, a spot check of six methods, and more detailed tuning of K-Means, Agglomerative clustering, Spectral clustering and Gaussian Mixture Models (GMM). K-Means and GMM achieved essentially equivalent mean silhouette scores across training subsamples: \textbf{0.4310 and 0.4311}, respectively. I chose K-Means because its assignment of customers to their nearest cluster centre is straightforward to explain. GMM provides membership probabilities, but this additional complexity was not necessary for the segmentation objective. The selected K-Means configuration used k-means++ initialisation and 20 initialisations.
+
+I \textbf{tested PCA but did not retain it in the final pipeline}. Reducing the three standardised features to two principal components preserved 76.3\% of the training variance. However, PCA-based configurations produced weaker separation when assessed in the original standardised feature space. All four tuned algorithms preferred configurations without PCA. Retaining the three original features therefore preserved information, supported clearer interpretation of the customer profiles, and avoided dimensionality reduction that showed no benefit in these experiments.
+
+
+Figure~\ref{fig:clustering-families} illustrates the analysis described above.
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=\linewidth]{images/clustering_algorithm_families.pdf}
+\captionof{figure}{Clustering families from the notebook overview. Here, \textit{Selected} denotes inclusion in the initial comparison; K-Means was the final model used. SOM is a separate exploratory experiment.}
+\label{fig:clustering-families}
+\end{minipage}
+\end{center}
 \end{response}
 
 \begin{question}{3.2}{p2t3q32}
 3.2 Evaluate model performance: Evaluate the performance of this model. How does it compare to your supervised model?
 \end{question}
 \begin{response}
-% Write your response here. This section flows naturally across pages.
+The selected K-Means model identified six customer segments using age, annual income and spending score. Its training-fitted imputer, scaler and cluster centres were applied to the 50 reserved customers without refitting. All six groups were represented, with five to eleven reserved customers per group.
+
+The reserved-set silhouette score was 0.373 and the Davies--Bouldin index was 0.939. Two customers had negative silhouettes, indicating questionable assignments under the chosen distance measure rather than known classification errors. Separation was weaker than on the training data, where silhouette was 0.425 and Davies--Bouldin was 0.835. However, mean squared distance to the assigned training centre remained similar: 0.670 for training customers and 0.678 for reserved customers. These differences do not independently establish overfitting because the metrics also depend on sample composition.
+
+These results cannot be compared numerically with the supervised Random Forest's accuracy of 72\% or ROC-AUC of 0.818. Random Forest predicts known purchase outcomes, whereas K-Means discovers similarities without using purchase labels. A silhouette of 0.373 does not mean 37.3\% accuracy, and true segment labels are unavailable for calculating classification accuracy.
+
+The approaches are complementary. Random Forest could help prioritise likely buyers, while K-Means provides customer profiles that could inform differentiated campaigns. Neither result establishes business effectiveness without further validation. Both evaluations are limited by the small dataset and income reconstruction using full-dataset ordering. Cluster membership stability under resampling also remains untested, so the segmentation should be treated as exploratory.
+
+
+Figure~\ref{fig:unsupervised-final-results} illustrates the final evaluation. Appendix~\ref{app:som} presents the independent SOM experiment.
+
+\begin{landscape}
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=\linewidth]{images/unsupervised_final_results.png}
+\captionof{figure}{Final K-Means results from the notebook: reserved-customer projections and individual silhouette scores. Colours retain the training-group mapping; crosses identify customers with imputed age.}
+\label{fig:unsupervised-final-results}
+\end{minipage}
+\end{center}
+\end{landscape}
 \end{response}
 
 \Needspace{9\baselineskip}
@@ -295,7 +499,97 @@ Return to your three algorithms. Identify and tune hyperparameters as required, 
 % \bibitem{key} Author. \emph{Title}. Year. \url{https://...}
 % \end{thebibliography}
 \appendix
+\setcounter{table}{0}
+\renewcommand{\thetable}{\thesection.\arabic{table}}
 \setcounter{secnumdepth}{1}
+\section{Example tree from the Random Forest}
+\label{app:forest-tree}
+This appendix reproduces the first tree from the selected 300-tree Random Forest, as plotted in the assignment notebook. The tree was chosen by index, not by its test performance. It illustrates individual decision rules; the complete forest averages class probabilities across all 300 trees before predicting a purchase outcome.
+
+\textbf{Reading the tree.} Start at the root and follow the left branch when a condition is true and the right branch otherwise. Continue until a leaf is reached. The displayed class is the majority class at that node. The \texttt{value} entries are weighted proportions in the order [No buy, Buy]. Gini impurity measures class mixing: zero indicates a pure node, while 0.5 indicates an equal mixture in this binary problem. Darker colours indicate stronger class dominance.
+
+The \texttt{samples} percentage represents the share of the tree's distinct in-bag training observations reaching the node; bootstrap repetitions affect the weighted class proportions. Age is in years, income is in thousands of dollars, and spending score uses its original scale. Gender is encoded as Male = 0 and Female = 1. Missing ages are filled by the training-fitted median imputer. These are learned associations, not causal explanations.
+
+\begin{landscape}
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=\linewidth]{images/random_forest_example_tree.png}
+\captionof{figure}{One tree from the Random Forest (tree 1 of 300), extracted from the completed notebook. The full tree is shown in landscape to preserve its branching structure.}
+\label{fig:forest-example-tree}
+\end{minipage}
+\end{center}
+\end{landscape}
+
+\section{Exploratory Self-Organising Map experiment}
+\label{app:som}
+\subsection*{Purpose and configuration}
+The SOM experiment explored competitive neural learning independently of the completed clustering comparison. It reused the 150-customer training matrix containing standardised age, annual income and spending score. Buy and the reserved customers were not used. Each occupied Best Matching Unit (BMU) defined a group directly; no additional clustering algorithm was applied.
+
+The search evaluated 16 configurations across three seeds, giving 48 fits with 5,000 updates per fit. Four configurations failed the requirement of at least five customers per occupied neuron in every seed. Selection used mean training silhouette across seeds. The selected configuration was a $2\times3$ rectangular map with learning rate 0.1 and initial neighbourhood width 0.5. Its mean silhouette was 0.4246, with sample standard deviation approximately 0.00025. Seed 44 was chosen for display because its silhouette was closest to the median across seeds.
+
+\subsection*{Recorded results}
+All six neurons were occupied, with 24, 33, 31, 28, 16 and 18 customers assigned to N0--N5 respectively. The comparison below reuses the saved K-Means fit and the representative SOM run; it is a descriptive training comparison, not held-out evaluation.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{Xrr}
+\toprule
+Training diagnostic & K-Means & SOM \\
+\midrule
+Occupied groups & 6 & 6 \\
+Silhouette & 0.4246 & 0.4246 \\
+Davies--Bouldin & 0.8348 & 0.8348 \\
+Calinski--Harabasz & 100.2508 & 100.2508 \\
+Mean distance to assigned prototype & 0.7449 & 0.7463 \\
+Topographic error & Not applicable & 0.4600 \\
+Empty prototypes & 0 & 0 \\
+\bottomrule
+\end{tabularx}
+\captionof{table}{Recorded training diagnostics for the saved K-Means model and representative SOM run. Topographic error is not applicable to K-Means because it has no lattice.}
+\label{tab:som-comparison}
+\end{center}
+
+The representative SOM and K-Means produced identical customer partitions up to label permutation (adjusted Rand index, ARI = 1). Their prototypes differed slightly, explaining the different mean prototype distances. Mean pairwise ARI across the selected SOM configuration's seeds was 0.960, indicating similar assignments under these initialisations rather than established resampling stability.
+
+The representative run's topographic error was 46\%: the first and second BMUs were non-adjacent for 69 of 150 customers. Across the three seeds, topographic error ranged from 0.080 to 0.460, averaging 0.251. Similar partitions therefore did not imply equally faithful lattice organisation.
+
+\clearpage
+\subsection*{U-Matrix, occupancy and component planes}
+The U-Matrix shows normalised mean distances between neighbouring prototypes. Larger values indicate local differences, not automatically detected segment boundaries. The hit map shows how many customers occupy each neuron, including any empty neurons. The component planes show prototype weights in standardised units using a shared colour scale; they are not necessarily exact customer-group means.
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=\linewidth]{images/som_umatrix_hits.png}
+\captionof{figure}{SOM U-Matrix and hit map from the notebook: representative seed 44, six occupied neurons and no empty neurons.}
+\label{fig:som-umatrix-hits}
+\end{minipage}
+\end{center}
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=\linewidth]{images/som_component_planes.png}
+\captionof{figure}{SOM component planes for age, annual income and spending score. Neuron positions are identical across panels.}
+\label{fig:som-component-planes}
+\end{minipage}
+\end{center}
+
+\clearpage
+\subsection*{Customer assignments and conclusion}
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=.86\linewidth]{images/som_3d_groups.png}
+\captionof{figure}{Direct BMU assignments in the three-dimensional standardised feature space. Crosses indicate learned prototypes; colours identify SOM neurons, not the K-Means group labels.}
+\label{fig:som-3d-groups}
+\end{minipage}
+\end{center}
+
+The SOM adds useful visualisations of prototypes, occupancy and feature patterns, but shows no segmentation advantage over the existing K-Means model in this experiment. Its high representative topographic error also limits interpretation of the lattice as an arrangement of similar customer groups. Selection by silhouette favoured partition separation rather than the lowest topographic error.
+
+This was a small training-only search with three seeds and a fixed update budget, not a convergence study or independent validation. Results inherit the original missing-value and income-reconstruction limitations. The experiment demonstrates the distinction between separating customer groups and preserving neighbourhood relationships. \textbf{K-Means remains the selected final clustering algorithm.}
+
 \section{Project checklist for learners}
 Use this checklist to confirm that you have completed all project tasks.
 

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1060" viewBox="0 0 1400 1060" role="img" aria-labelledby="title desc">
+<title id="title">One retail business problem, three machine learning approaches</title>
+<desc id="desc">A retailer seeks to understand customers and make more relevant marketing decisions. Customer data feeds three complementary approaches: supervised learning predicts purchases from known outcomes; unsupervised learning discovers customer segments without Buy labels; semi-supervised learning investigates purchase prediction with thirty percent of training labels retained and seventy percent masked. The supplied data is fully labelled and test labels remain available for evaluation. Outputs support potential marketing decisions, with business benefits requiring validation.</desc>
+<defs><style>
+text{font-family:Arial,Helvetica,sans-serif;fill:#292333}.title{font-size:34px;font-weight:bold;fill:#441170}.h{font-size:27px;font-weight:bold}.body{font-size:23px}.small{font-size:20px}.muted{fill:#655b70}.white{fill:white}.flow{fill:none;stroke:#887298;stroke-width:3;marker-end:url(#arrow)}
+</style><marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8" fill="none" stroke="#887298" stroke-width="1.5"/></marker></defs>
+<rect width="1400" height="1060" fill="white"/>
+<text x="45" y="55" class="title">One business problem, three complementary approaches</text>
+<text x="45" y="90" class="small muted">Question 1.1 · Customer understanding and purchase prediction</text>
+<rect x="150" y="123" width="1100" height="122" rx="17" fill="#441170"/>
+<text x="700" y="163" text-anchor="middle" class="h white">Business problem</text>
+<text x="700" y="199" text-anchor="middle" class="body white">How can a retailer understand different customers and make</text>
+<text x="700" y="229" text-anchor="middle" class="body white">more relevant marketing decisions, even when purchase labels are limited?</text>
+<path d="M700 245 V279" class="flow"/>
+<rect x="150" y="289" width="1100" height="95" rx="14" fill="#f5f1f9" stroke="#d6c9e2"/>
+<text x="700" y="325" text-anchor="middle" class="h">Customer data · 200 observations</text>
+<text x="700" y="360" text-anchor="middle" class="body">Age · Gender · Annual income · Spending score · Buy (0 / 1)</text>
+<path d="M700 384 V410 H250 V448" class="flow"/>
+<path d="M700 384 V448" class="flow"/>
+<path d="M700 384 V410 H1150 V448" class="flow"/>
+
+<rect x="35" y="458" width="430" height="374" rx="16" fill="#f6f1fb" stroke="#c8b0df" stroke-width="2"/>
+<text x="60" y="501" class="h" style="fill:#60318b">Supervised learning</text>
+<text x="60" y="540" class="body" font-weight="bold">Who is likely to buy?</text>
+<path d="M60 560 H440" stroke="#c8b0df"/>
+<text x="60" y="595" class="small muted">INPUT</text>
+<text x="60" y="628" class="body">Customer features + known</text>
+<text x="60" y="659" class="body">training purchase outcomes</text>
+<text x="60" y="704" class="small muted">LEARN → OUTPUT</text>
+<text x="60" y="737" class="body">Learn associations with Buy</text>
+<text x="60" y="768" class="body">to predict purchase likelihood.</text>
+<text x="60" y="809" class="small" font-weight="bold">Potential use: prioritise outreach</text>
+
+<rect x="485" y="458" width="430" height="374" rx="16" fill="#eff8f5" stroke="#91bfae" stroke-width="2"/>
+<text x="510" y="501" class="h" style="fill:#286b59">Unsupervised learning</text>
+<text x="510" y="540" class="body" font-weight="bold">Which customers are similar?</text>
+<path d="M510 560 H890" stroke="#91bfae"/>
+<text x="510" y="595" class="small muted">INPUT</text>
+<text x="510" y="628" class="body">Age, income and spending score</text>
+<text x="510" y="659" class="body">Buy excluded from clustering</text>
+<text x="510" y="704" class="small muted">LEARN → OUTPUT</text>
+<text x="510" y="737" class="body">Find patterns of similarity</text>
+<text x="510" y="768" class="body">to discover customer segments.</text>
+<text x="510" y="809" class="small" font-weight="bold">Potential use: tailor campaigns</text>
+
+<rect x="935" y="458" width="430" height="374" rx="16" fill="#eef5fc" stroke="#9cbada" stroke-width="2"/>
+<text x="960" y="501" class="h" style="fill:#305d89">Semi-supervised learning</text>
+<text x="960" y="540" class="body" font-weight="bold">Can fewer labels be enough?</text>
+<path d="M960 560 H1340" stroke="#9cbada"/>
+<text x="960" y="595" class="small muted">INPUT</text>
+<text x="960" y="628" class="body">Training features: 30% labelled,</text>
+<text x="960" y="659" class="body">70% with Buy labels masked</text>
+<text x="960" y="704" class="small muted">LEARN → OUTPUT</text>
+<text x="960" y="737" class="body">Combine labelled and unlabelled</text>
+<text x="960" y="768" class="body">data for purchase prediction.</text>
+<text x="960" y="809" class="small" font-weight="bold">Potential use: work with limited labels</text>
+
+<path d="M250 832 V858 H700 V879" class="flow"/>
+<path d="M700 832 V879" class="flow"/>
+<path d="M1150 832 V858 H700" fill="none" stroke="#887298" stroke-width="3"/>
+<rect x="150" y="889" width="1100" height="65" rx="14" fill="#441170"/>
+<text x="700" y="929" text-anchor="middle" class="h white">Shared goal: evidence to support more relevant marketing</text>
+<text x="700" y="989" text-anchor="middle" class="small muted">The source data is fully labelled; limited labels are simulated only in training. Test labels are retained.</text>
+<text x="700" y="1022" text-anchor="middle" class="small muted">Exploratory proof of concept: business benefits require new data and business validation.</text>
+</svg>
