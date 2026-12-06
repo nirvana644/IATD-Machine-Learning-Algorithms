@@ -18,6 +18,10 @@
 \usepackage{hyperref}
 \hypersetup{colorlinks=true,linkcolor=IATDPurple,urlcolor=IATDPurple,citecolor=IATDPurple,pdftitle={Machine Learning Algorithms — Project Assessment}}
 \usepackage{cleveref}
+
+\usepackage{tikz}
+\usetikzlibrary{calc}
+
 \graphicspath{{figures/}{./}}
 \lstset{language=Python,basicstyle=\ttfamily\small,breaklines=true,frame=single,columns=fullflexible}
 \setlength{\parindent}{0pt}
@@ -44,50 +48,34 @@
 \setcounter{secnumdepth}{0}
 % Start every main section (including starred sections) on a fresh page.
 \AddToHook{cmd/section/before}{\clearpage}
+
+% Toggle assessment word-count instructions
+\newif\ifshowwordcount
+%\showwordcounttrue % To show the text that limits the reponse
+\showwordcountfalse % To not show it
+
+\newcommand{\wordcountinstruction}{%
+    \ifshowwordcount
+        \textit{(each response should be between 200--300 words)}%
+    \fi
+}
+
 \begin{document}
-\begin{titlepage}
-{\sffamily\color{IATDPurple}\Huge Machine Learning Algorithms\par}
-\vspace{5mm}
-{\sffamily\Large Project Assessment (Learner Document)\par}
-\vspace{5mm}
-This document contains instructions for learners to complete the project assessment. You should enter your responses to questions in the spaces provided or you may be instructed to complete project tasks in another format.  This completed project document, and any other attachments (as instructed), should be uploaded to OpenLearning after all tasks are completed.
 
-\subsection*{Course details}
-\assessmenttablecaption{1}{Course details}
+% Decorative cover without page anchors
+\hypersetup{pageanchor=false}
+\input{latex/cover}
+\clearpage
 
-\begin{longtable}{>{\columncolor{IATDPurple!10}}p{.37\linewidth}p{.55\linewidth}}
-Microcredential title & Machine Learning Algorithms \\ \hline
-\endhead
-Signature discipline & Artificial Intelligence \\ \hline
-Mastery level & Foundation \\ \hline
-Volume of learning (hours) & 60 \\ \hline
-\end{longtable}
-\subsection*{Learner details}
-Learner to complete this table
+% Assessment information with Roman numbering
+\pagenumbering{roman}
+\hypersetup{pageanchor=true}
+\input{latex/assessment_information}
+\clearpage
 
-\assessmenttablecaption{2}{Learner details}
+% Begin Arabic page numbering
+\pagenumbering{arabic}
 
-\begin{longtable}{>{\columncolor{IATDPurple!10}}p{.37\linewidth}p{.55\linewidth}}
-First name & Álvaro \\ \hline
-\endhead
-Last name & Morán Gago \\ \hline
-Learner ID number & 881542363 \\ \hline
-Date of submission & \submissiondate \\ \hline
-\end{longtable}
-\subsection*{Project assessment details}
-\assessmenttablecaption{3}{Project details}
-
-\begin{longtable}{>{\columncolor{IATDPurple!10}}p{.37\linewidth}p{.55\linewidth}}
-Assessment 2 - Project & Project \\ \hline
-\endhead
-Estimated time to complete & 8 hours \\ \hline
-Assessment release & Start of Session 1 \\ \hline
-Assessment due & Refer to Learner Assessment Guide \\ \hline
-Submission details & Submission via OpenLearning \\ \hline
-Pass mark & Learner must pass every task \\ \hline
-Number of attempts & 2 attempts allowed \\ \hline
-\end{longtable}
-\end{titlepage}
 \tableofcontents
 \listoffigures
 \listoftables
@@ -147,7 +135,7 @@ As part of this project, you will develop and submit 3 separate Jupyter Notebook
 \section{Part 1: Project Scoping and Data Exploration}
 \Needspace{9\baselineskip}
 \subsection{Task 1: Project Scope}
-\textit{(each response should be between 200-300 words)}
+\wordcountinstruction
 
 Answer the following to scope out your project:
 
@@ -211,7 +199,7 @@ Overall, the project provides an exploratory basis for more targeted marketing. 
 \clearpage
 %\Needspace{9\baselineskip}
 \subsection{Task 2: Data Exploration}
-\textit{(each response should be between 200-300 words)}
+\wordcountinstruction
 
 Familiarise yourself with the tools you will use - Jupyter Notebook, and Microsoft Visual Studio. Then answer the following.
 
@@ -219,9 +207,9 @@ Familiarise yourself with the tools you will use - Jupyter Notebook, and Microso
 2.1 Describe data cleaning:  Describe how you cleaned and prepared the data for use.
 \end{question}
 \begin{response}
-I inspected the original CSV and loaded its 200 customer records using \texttt{pd.read\_csv} with \texttt{na\_values=[" "]}, so that space-only entries were recognised as missing values. The dataset contained 14 missing ages and 20 missing annual incomes. I checked the numerical ranges: age was 18--70 years, income was 15--137 thousand dollars, spending score was 1--99, and Buy was binary.
+I inspected the original CSV and loaded its 200 customer records using \texttt{pd.read\_csv} with \mbox{\texttt{na\_values=[" "]}}, so that space-only entries were recognised as missing values. The dataset contained 14 missing ages and 20 missing annual incomes. I checked the numerical ranges: age was 18--70 years, income was 15--137 thousand dollars, spending score was 1--99, and Buy was binary.
 
-I preserved the original dataframe and made a separate working copy, \texttt{clean\_data\_df}. I set CustomerID as the index, excluding this identifier from the predictor columns, and encoded Gender as Male = 0 and Female = 1. These changes retained all 200 customer records.
+I preserved the original dataframe and made a separate working copy, \texttt{clean\_data\_df}. I set CustomerID as the index, excluding this identifier from the predictor columns, and encoded Gender as \mbox{Male = 0} and \mbox{Female = 1}. These changes retained all 200 customer records.
 
 Observed annual incomes increased with row order, suggesting that the supplied data had been sorted by income. I reconstructed each missing income using the midpoint of the nearest observed incomes before and after its gap. Both neighbours came from the original observations; an edge gap would use the single available neighbour. Assertions verified that observed incomes, other columns and the raw dataframe remained unchanged.
 
@@ -348,7 +336,7 @@ Figures~\ref{fig:training-validation-testing} and~\ref{fig:semi-cross-validation
 
 \Needspace{9\baselineskip}
 \subsection{Task 2: Supervised Learning}
-\textit{(each response should be between 200-300 words)}
+\wordcountinstruction
 
 Select a supervised algorithm to perform customer segmentation on the dataset provided. Train, validate and test your model, and record your process in your Supervised Learning Jupyter Notebook. Graph your results, then answer the following:
 
@@ -409,7 +397,7 @@ Figure~\ref{fig:supervised-final-results} illustrates the final evaluation. Appe
 \clearpage
 %\Needspace{9\baselineskip}
 \subsection{Task 3: Unsupervised Learning}
-\textit{(each response should be between 200-300 words)}
+\wordcountinstruction
 
 Select an appropriate unsupervised algorithm for customer segmentation. Train, validate and test your model, and record your process in your Unsupervised Learning Jupyter Notebook. Graph your results, then answer the following:
 
@@ -465,7 +453,7 @@ Figure~\ref{fig:unsupervised-final-results} illustrates the final evaluation. Ap
 
 \Needspace{9\baselineskip}
 \subsection{Task 4: Semi-supervised Learning}
-\textit{(each response should be between 200-300 words)}
+\wordcountinstruction
 
 Before applying your algorithm, remove 70\% of the labels from the 'buy' column. Select a semi-supervised algorithm, then train, validate and test your model, recording your process in your Semi-supervised Learning Jupyter Notebook. Graph your results, then answer the following:
 
