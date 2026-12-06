@@ -6,6 +6,13 @@
 \usepackage{amsmath,amssymb,graphicx,subcaption,booktabs,longtable,tabularx}
 \usepackage[table]{xcolor}
 \definecolor{IATDPurple}{HTML}{441170}
+\definecolor{IATDLightPurple}{HTML}{806294}
+\captionsetup{labelfont={bf,color=IATDPurple},textfont={normalfont,color=IATDLightPurple}}
+% Match the assessment's manually numbered table headings to generated captions.
+\newcommand{\assessmenttablecaption}[2]{%
+  \phantomsection
+  \addcontentsline{lot}{table}{\protect\numberline{#1}#2}%
+  \textcolor{IATDPurple}{\textbf{Table #1:}}\space\textcolor{IATDLightPurple}{#2}}
 \usepackage[most]{tcolorbox}
 \usepackage{listings,pdflscape,fancyhdr,enumitem,needspace}
 \usepackage{hyperref}
@@ -30,7 +37,7 @@
 % Fill in learner details below. All assessment responses remain empty.
 % Figures: \begin{figure}[htbp]\centering
 % \includegraphics[width=.8\linewidth]{filename.png}\caption{...}\label{fig:example}\end{figure}
-% References: add \bibitem{key} entries to the commented bibliography at the end;
+% References: add \bibitem{key} entries to the bibliography at the end;
 % cite them in responses using \cite{key}. No external .bib file is required.
 % Uses the local compilation date; compile with TZ=Australia/Sydney.
 \newcommand{\submissiondate}{\number\day\textsuperscript{\ifcase\day\or st\or nd\or rd\or th\or th\or th\or th\or th\or th\or th\or th\or th\or th\or th\or th\or th\or th\or th\or th\or th\or st\or nd\or rd\or th\or th\or th\or th\or th\or th\or th\or st\fi}\space\ifcase\month\or January\or February\or March\or April\or May\or June\or July\or August\or September\or October\or November\or December\fi\space\number\year}
@@ -46,7 +53,7 @@
 This document contains instructions for learners to complete the project assessment. You should enter your responses to questions in the spaces provided or you may be instructed to complete project tasks in another format.  This completed project document, and any other attachments (as instructed), should be uploaded to OpenLearning after all tasks are completed.
 
 \subsection*{Course details}
-Table 1 – Course details
+\assessmenttablecaption{1}{Course details}
 
 \begin{longtable}{>{\columncolor{IATDPurple!10}}p{.37\linewidth}p{.55\linewidth}}
 Microcredential title & Machine Learning Algorithms \\ \hline
@@ -58,7 +65,7 @@ Volume of learning (hours) & 60 \\ \hline
 \subsection*{Learner details}
 Learner to complete this table
 
-Table 2 - Learner details
+\assessmenttablecaption{2}{Learner details}
 
 \begin{longtable}{>{\columncolor{IATDPurple!10}}p{.37\linewidth}p{.55\linewidth}}
 First name & Álvaro \\ \hline
@@ -68,7 +75,7 @@ Learner ID number & 881542363 \\ \hline
 Date of submission & \submissiondate \\ \hline
 \end{longtable}
 \subsection*{Project assessment details}
-Table 3 – Project details
+\assessmenttablecaption{3}{Project details}
 
 \begin{longtable}{>{\columncolor{IATDPurple!10}}p{.37\linewidth}p{.55\linewidth}}
 Assessment 2 - Project & Project \\ \hline
@@ -80,7 +87,11 @@ Submission details & Submission via OpenLearning \\ \hline
 Pass mark & Learner must pass every task \\ \hline
 Number of attempts & 2 attempts allowed \\ \hline
 \end{longtable}
-\end{titlepage}\tableofcontents\clearpage
+\end{titlepage}
+\tableofcontents
+\listoffigures
+\listoftables
+\clearpage
 \section*{AI usage}
 \addcontentsline{toc}{section}{AI usage}
 \begin{tcolorbox}[enhanced,breakable,colback=yellow!10,colframe=orange!80!black,title={AI usage acknowledgement},fonttitle=\sffamily\bfseries]
@@ -89,7 +100,7 @@ I acknowledge that I used Codex and Claude Code for assistance with this assignm
 
 \section*{Project overview}
 \addcontentsline{toc}{section}{Project overview}
-Table 4 – Project overview
+\assessmenttablecaption{4}{Project overview}
 
 \begin{longtable}{p{.13\linewidth}p{.79\linewidth}}
 \rowcolor{IATDPurple!10}
@@ -502,7 +513,8 @@ I optimised hyperparameters within each task after the initial algorithm compari
 \small
 \setlength{\tabcolsep}{5pt}
 \renewcommand{\arraystretch}{1.25}
-\captionof*{table}{\textbf{Hyperparameter searches and selected configurations}}
+\captionof{table}{Hyperparameter searches and selected configurations}
+\label{tab:hyperparameter-searches}
 \begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{.17\linewidth}>{\raggedright\arraybackslash}p{.23\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{.23\linewidth}}
 \toprule
 \rowcolor{IATDPurple!10}
@@ -546,19 +558,112 @@ In Task 4, I also tuned Label Propagation's \texttt{gamma}, Label Spreading's \t
 \end{itemize}
 
 \textbf{Overall,} tuning produced modest improvements for the supervised and semi-supervised models and mainly confirmed the unsupervised design. All tuned scores are optimistic, because they were selected on the same validation data, and with 150 training customers the differences between nearby configurations were usually smaller than the fold-to-fold variation.
+
+Figure~\ref{fig:hyperparameter-improvements} compares the stored tuning results and the selected classifiers' holdout performance. Changes in the graphic are calculated from unrounded scores; K-Means results are shown separately because their evaluation samples differ and silhouette is not comparable with ROC-AUC.
+
+\newcommand{\imgscale}{0.85}
+
+\begin{landscape}
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\includegraphics[
+    width=\imgscale\linewidth,
+    height=\imgscale\dimexpr.83\textwidth\relax,
+    keepaspectratio
+]{images/hyperparameter_improvements.png}
+\captionof{figure}{Hyperparameter tuning comparisons from the notebook: supervised tuning, matched Random Forest comparisons, K-Means evaluation context and classification on the same 50 holdout customers.}
+\label{fig:hyperparameter-improvements}
+\end{minipage}
+\end{center}
+\end{landscape}
 \end{response}
 
 
 \clearpage
-\section*{References}
+\begin{thebibliography}{99}
 \addcontentsline{toc}{section}{References}
-% Uncomment when you add your first reference:
-% \begin{thebibliography}{99}
-% \bibitem{key} Author. \emph{Title}. Year. \url{https://...}
-% \end{thebibliography}
+\raggedright
+\setlength{\itemsep}{6pt}
+
+\bibitem{notebook-web-1}
+scikit-learn contributors. \emph{scikit-learn: LogisticRegression}. Documentation. \url{https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html}
+
+
+\bibitem{notebook-web-2}
+scikit-learn contributors. \emph{scikit-learn: Decision Trees}. Documentation. \url{https://scikit-learn.org/stable/modules/tree.html}
+
+
+\bibitem{notebook-web-3}
+scikit-learn contributors. \emph{scikit-learn: RandomForestClassifier}. Documentation. \url{https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestClassifier.html}
+
+
+\bibitem{notebook-web-4}
+scikit-learn contributors. \emph{scikit-learn: Nearest Neighbors}. Documentation. \url{https://scikit-learn.org/stable/modules/neighbors.html}
+
+
+\bibitem{notebook-web-5}
+scikit-learn contributors. \emph{scikit-learn: Neural network models}. Documentation. \url{https://scikit-learn.org/stable/modules/neural_networks_supervised.html}
+
+
+\bibitem{notebook-web-6}
+scikit-learn contributors. \emph{Scikit-learn: Overview of clustering methods}. Documentation. \url{https://scikit-learn.org/stable/modules/clustering.html#overview-of-clustering-methods}
+
+
+\bibitem{notebook-web-7}
+scikit-learn contributors. \emph{Scikit-learn: Hierarchical clustering}. Documentation. \url{https://scikit-learn.org/stable/modules/clustering.html#hierarchical-clustering}
+
+
+\bibitem{notebook-web-8}
+scikit-learn contributors. \emph{Scikit-learn: Gaussian mixture models}. Documentation. \url{https://scikit-learn.org/stable/modules/mixture.html}
+
+
+\bibitem{notebook-web-9}
+MiniSom project. \emph{MiniSom: Self-Organising Maps}. GitHub repository. \url{https://github.com/JustGlowing/minisom}
+
+
+\bibitem{notebook-web-10}
+scikit-learn contributors. \emph{GridSearchCV documentation: custom scorers and explicit split indices}. Documentation. \url{https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.GridSearchCV.html}
+
+
+\bibitem{notebook-web-11}
+scikit-learn contributors. \emph{scikit-learn silhouette analysis example}. Documentation. \url{https://scikit-learn.org/stable/auto_examples/cluster/plot_kmeans_silhouette_analysis.html}
+
+
+\bibitem{notebook-web-12}
+scikit-learn contributors. \emph{scikit-learn: Label Propagation}. Documentation. \url{https://scikit-learn.org/1.5/modules/generated/sklearn.semi_supervised.LabelPropagation.html}
+
+
+\bibitem{notebook-web-13}
+scikit-learn contributors. \emph{scikit-learn: Label Spreading}. Documentation. \url{https://scikit-learn.org/1.5/modules/generated/sklearn.semi_supervised.LabelSpreading.html}
+
+
+\bibitem{notebook-web-14}
+scikit-learn contributors. \emph{scikit-learn: SelfTrainingClassifier}. Documentation. \url{https://scikit-learn.org/1.5/modules/generated/sklearn.semi_supervised.SelfTrainingClassifier.html}
+
+
+\bibitem{notebook-web-15}
+scikit-learn contributors. \emph{scikit-learn 1.5: Semi-supervised learning}. Documentation. \url{https://scikit-learn.org/1.5/modules/semi_supervised.html}
+
+
+\bibitem{chapelle2006}
+Chapelle, O., Schölkopf, B. and Zien, A. (eds) (2006). \emph{Semi-Supervised Learning}. Cambridge, MA: MIT Press.
+
+\bibitem{vanengelen2020}
+van Engelen, J. E. and Hoos, H. H. (2020). A survey on semi-supervised learning. \emph{Machine Learning}, 109, 373--440.
+
+\bibitem{yarowsky1995}
+Yarowsky, D. (1995). Unsupervised word sense disambiguation rivaling supervised methods. \emph{Proceedings of the 33rd Annual Meeting of the Association for Computational Linguistics}, 189--196.
+
+\bibitem{zhou2004}
+Zhou, D., Bousquet, O., Lal, T. N., Weston, J. and Schölkopf, B. (2004). Learning with local and global consistency. \emph{Advances in Neural Information Processing Systems 16}.
+
+\bibitem{zhu2002}
+Zhu, X. and Ghahramani, Z. (2002). \emph{Learning from labeled and unlabeled data with label propagation}. Technical Report CMU-CALD-02-107, Carnegie Mellon University.
+\end{thebibliography}
 \appendix
-\setcounter{table}{0}
-\renewcommand{\thetable}{\thesection.\arabic{table}}
+\counterwithin{figure}{section}
+\counterwithin{table}{section}
 \setcounter{secnumdepth}{1}
 \section{Example tree from the Random Forest}
 \label{app:forest-tree}
@@ -651,9 +756,8 @@ This was a small training-only search with three seeds and a fixed update budget
 \section{Project checklist for learners}
 Use this checklist to confirm that you have completed all project tasks.
 
-Table 5 – Learner Checklist
-
 \begin{longtable}{p{.34\linewidth}p{.40\linewidth}p{.18\linewidth}}
+\caption{Learner Checklist}\label{tab:learner-checklist}\\
 \rowcolor{IATDPurple!10}
 Project Part and Title\par (where applicable) & Task \# and title & Learner checklist: Tasks completed? \\ \hline
 \endhead
@@ -671,9 +775,8 @@ This project assessment consists of multiple tasks that you must complete. You w
 
 Your project should not only demonstrate technical accuracy but also meet certain minimum quality standards. The following table provides guidance on quality indicators the assessor will take into consideration when deciding if your answers are satisfactory. This is not a strict list; it is a guide. Not all quality indicators described will be applicable to every type of assessment or task.
 
-Table 6 – Quality guidelines
-
 \begin{longtable}{p{.23\linewidth}p{.69\linewidth}}
+\caption{Quality guidelines}\label{tab:quality-guidelines}\\
 \rowcolor{IATDPurple!10}
 Quality indicator & Guidance \\ \hline
 \endhead
@@ -694,13 +797,12 @@ Project learning outcomes
 Project outcome and feedback.
 
 \subsection*{Section 1 – Project learning outcomes}
-Learners must complete every task in full, demonstrate a correct or technically accurate answer, and meet the minimum quality standards expected of adult learners, as outlined in Table 6 – Quality guidelines.
+Learners must complete every task in full, demonstrate a correct or technically accurate answer, and meet the minimum quality standards expected of adult learners, as outlined in Table~\ref{tab:quality-guidelines} -- Quality guidelines.
 
 \begin{landscape}
 \small
-Table 7: Learning outcomes criteria
-
 \begin{longtable}{p{.07\linewidth}p{.39\linewidth}p{.08\linewidth}p{.20\linewidth}p{.08\linewidth}p{.08\linewidth}}
+\caption{Learning outcomes criteria}\label{tab:learning-outcomes}\\
 \rowcolor{IATDPurple!10}
 Learning outcome (LO) & Criteria description & Project Part & Task or question & Task correct & Quality standards met \\ \hline
 \endhead
@@ -715,9 +817,8 @@ LO7 & Applies model optimisation techniques, including identifying and tuning re
 \end{landscape}
 \normalsize
 \subsection*{Section 2 – Project outcome and feedback}
-Table 8 - Final grade
-
 \begin{longtable}{p{.12\linewidth}p{.12\linewidth}p{.68\linewidth}}
+\caption{Final grade}\label{tab:final-grade}\\
 \rowcolor{IATDPurple!10}
 Pass & Fail & Feedback \\ \hline
 \endhead
